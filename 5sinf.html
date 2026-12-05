@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-sinf Informatika | Testlar bazasi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); }
+        .btn-back { display: inline-block; text-decoration: none; background: #64748b; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: bold; margin-bottom: 20px; border: none; cursor: pointer; }
+        .btn-back:hover { background: #475569; }
+        h1 { color: #1e3a8a; margin: 0 0 5px 0; font-size: 24px; }
+        .subtitle { color: #64748b; margin-bottom: 20px; font-size: 14px; }
+        .topic-card { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; margin-bottom: 12px; border-radius: 10px; border: 2px solid #e2e8f0; transition: 0.2s; }
+        .topic-open { background: #eff6ff; border-color: #3b82f6; cursor: pointer; }
+        .topic-open:hover { background: #dbeafe; transform: translateY(-2px); }
+        .topic-locked { background: #f8fafc; border-color: #cbd5e1; opacity: 0.7; cursor: not-allowed; }
+        .topic-info h3 { margin: 0 0 4px 0; font-size: 16px; color: #0f172a; }
+        .topic-info p { margin: 0; font-size: 13px; color: #475569; }
+        .badge { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; white-space: nowrap; margin-left: 10px; }
+        .badge-open { background: #2563eb; color: #fff; }
+        .badge-locked { background: #94a3b8; color: #fff; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; background: #e0e7ff; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; color: #1e40af; position: sticky; top: 10px; z-index: 100; }
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-weight: bold; margin-bottom: 8px; }
+        .input-group input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        .question-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+        .question-title { font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+        .options label { display: block; padding: 10px 14px; margin-bottom: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+        .options label:hover { background: #eff6ff; border-color: #3b82f6; }
+        .options input { margin-right: 10px; transform: scale(1.2); }
+        .btn { display: block; width: 100%; padding: 15px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .btn:hover { background: #1d4ed8; }
+        #result-box { display: none; text-align: center; padding: 25px; background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; }
+        .score-text { font-size: 28px; font-weight: bold; color: #15803d; margin: 10px 0; }
+        .review-item { text-align: left; padding: 12px; margin-top: 10px; border-radius: 8px; font-size: 14px; }
+        .correct-ans { background: #dcfce7; border-left: 5px solid #22c55e; }
+        .wrong-ans { background: #fee2e2; border-left: 5px solid #ef4444; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="topics-screen">
+        <a href="index.html" class="btn-back">← Bosh menyuga (Sinflar ro‘yxatiga) qaytish</a>
+        <h1>5-sinf Informatika — Mavzular ro‘yxati</h1>
+        <div class="subtitle">O‘tilgan mavzuni tanlang (yopiq mavzular dars o‘tilgach ochiladi)</div>
+        <div id="topics-list"></div>
+    </div>
+
+    <div id="quiz-screen" style="display: none;">
+        <button class="btn-back" onclick="backToTopics()">← Mavzular ro‘yxatiga qaytish</button>
+        <h2 id="quiz-title" style="text-align:center; color:#1e3a8a; margin-bottom:5px;"></h2>
+        <div id="quiz-subtitle" style="text-align:center; color:#64748b; margin-bottom:20px;"></div>
+        <div class="header-bar">
+            <span id="q-count"></span>
+            <span id="timer"></span>
+        </div>
+        <div class="input-group">
+            <label for="studentName">O‘quvchining ism-familiyasi va sinfi:</label>
+            <input type="text" id="studentName" placeholder="Masalan: Valiyev Ali, 5-A" required>
+        </div>
+        <div id="questions-container"></div>
+        <button class="btn" onclick="submitQuiz(false)">Testni yakunlash va natijani yuborish</button>
+    </div>
+
+    <div id="result-box">
+        <h2>Test yakunlandi!</h2>
+        <p id="tg-status" style="color: #15803d; font-weight: bold;"></p>
+        <p id="res-name" style="font-size: 18px; font-weight: bold;"></p>
+        <div class="score-text" id="res-score"></div>
+        <p id="res-percent" style="font-size: 18px;"></p>
+        <div id="review-container"></div>
+        <button class="btn" style="margin-top: 20px; background: #475569;" onclick="backToTopics()">Mavzular ro‘yxatiga qaytish</button>
+    </div>
+</div>
+
+<script>
+    var BOT_TOKEN = "9229028168:AAFzhYxqYIofqNizAy0_uv-hr6KTfw1Bj8E";
+    var CHAT_ID = "873496314";
+
+    var topicsData = [
+        { title: "1-dars. Matnli hujjat bilan ishlashni boshlash", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "2-dars. Sichqonchadan va klaviaturadan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "3-dars. Matnni belgilash va tahrirlash", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "4-dars. Matnni o‘chirish. Amaliy mashg‘ulot", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "5-dars. Matnni ko‘chirish. Amaliy mashg‘ulot", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "6-dars. Asosiy tugmalarni tanlash. Hujjatni chop etish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "7-dars. Nazorat ishi", desc: "1-yarim yillik", time: 20, status: "yopiq", questions: [] },
+        { title: "8-dars. Matnni tekshirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "9-dars. Save tugmasi va hujjatni qulay nom bilan saqlash", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "10-dars. Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "11-dars. Pencil va Brush uskunalaridan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "12-dars. Chiziqning qalinligi va rangini o‘zgartirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "13-dars. Shakllar chizish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "14-dars. Tasvir qismlaridan nusxa olish, kesib tashlash yoki joylashtirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "15-dars. Nazorat ishi", desc: "1-yarim yillik", time: 20, status: "yopiq", questions: [] },
+        { title: "16-dars. Eraser uskunasi. Tasvirni saqlash", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "17-dars. Diagrammalar bilan ishlashni boshlash. Axborotni guruhlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "18-dars. Axborotni qiymatini hisoblash. Piktogramma yaratish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "19-dars. Jadvallar yaratishda Microsoft Excel dasturidan foydalanish. Grafika. Diagramma va unga ma’lumotlar kiritish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "20-dars. Diagramma turini tanlash. Diagrammaga x-o‘qi, y-o‘qi hamda diagramma nomini joylash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "21-dars. Diagrammadan xulosa chiqarish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "22-dars. Ustunli diagramma ustunlari rangini o‘zgartirish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "23-dars. Nazorat ishi", desc: "2-yarim yillik", time: 20, status: "yopiq", questions: [] },
+        { title: "24-dars. Blok-sxema yaratish. Burchaklar bilan ishlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "25-dars. Spraytlarni oldinga va turli yo‘nalishlarga harakatlantirish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "26-dars. Dasturlashni boshlash. Robotni labirint bo‘ylab harakatlantirish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "27-dars. Takrorlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "28-dars. Qidiruv tizimlarida ishlashni boshlash. Qidiruv tizimlari", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "29-dars. Veb-brauzerlar", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "30-dars. Elektron pochtada ishlash. Elektron pochta. Yangi elektron xat yozish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "31-dars. Qabul qiluvchining manzilini kiritish. Xatni o‘qish va unga javob qaytarish", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "32-dars. Elektron pochtada xabarlarni uzatish va formatlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] },
+        { title: "33-dars. Nazorat ishi", desc: "2-yarim yillik", time: 20, status: "yopiq", questions: [] },
+        { title: "34-dars. Takrorlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] }
+    ];
+
+    var currentTest = null;
+    var countdown = null;
+
+    function renderTopics() {
+        var list = document.getElementById('topics-list');
+        list.innerHTML = '';
+        for (var i = 0; i < topicsData.length; i++) {
+            var t = topicsData[i];
+            var isOpen = (t.status === "ochiq" && t.questions.length > 0);
+            var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
+            var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
+            var badgeText = isOpen ? "Ochiq (" + t.questions.length + " savol →)" : "🔒 Yopiq";
+            var clickAttr = isOpen ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali o‘tilmagan yoki test joylanmagan!\')"';
+
+            list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
+        }
+    }
+
+    function backToTopics() {
+        clearInterval(countdown);
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('topics-screen').style.display = 'block';
+        renderTopics();
+        window.scrollTo(0, 0);
+    }
+
+    function startTest(index) {
+        currentTest = topicsData[index];
+        document.getElementById('topics-screen').style.display = 'none';
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        document.getElementById('quiz-title').textContent = "5-sinf | " + currentTest.title;
+        document.getElementById('quiz-subtitle').textContent = currentTest.desc;
+        document.getElementById('q-count').textContent = "Savollar: " + currentTest.questions.length + " ta";
+
+        var container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        for (var i = 0; i < currentTest.questions.length; i++) {
+            var item = currentTest.questions[i];
+            var opts = '';
+            for (var j = 0; j < item.o.length; j++) {
+                opts += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + item.o[j] + '</label>';
+            }
+            container.innerHTML += '<div class="question-card"><div class="question-title">' + item.q + '</div><div class="options">' + opts + '</div></div>';
+        }
+
+        var timeLeft = currentTest.time * 60;
+        var timerDisplay = document.getElementById('timer');
+        clearInterval(countdown);
+        countdown = setInterval(function() {
+            var m = Math.floor(timeLeft / 60);
+            var s = timeLeft % 60;
+            timerDisplay.textContent = 'Vaqt: ' + m + ':' + (s < 10 ? '0' + s : s);
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                submitQuiz(true);
+            }
+            timeLeft--;
+        }, 1000);
+        window.scrollTo(0, 0);
+    }
+
+    function submitQuiz(auto) {
+        var name = document.getElementById('studentName').value.trim();
+        if (!name && !auto) {
+            alert('Iltimos, avval ism-familiyangiz va sinfingizni kiriting!');
+            document.getElementById('studentName').focus();
+            return;
+        }
+        clearInterval(countdown);
+        var score = 0;
+        var reviewHtml = '';
+        var total = currentTest.questions.length;
+
+        for (var i = 0; i < total; i++) {
+            var item = currentTest.questions[i];
+            var selected = document.querySelector('input[name="q' + i + '"]:checked');
+            var userAns = selected ? parseInt(selected.value) : -1;
+            var isCorrect = (userAns === item.a);
+            if (isCorrect) score++;
+
+            var ansText = userAns !== -1 ? item.o[userAns] : 'Belgilanmagan';
+            var statusText = !isCorrect ? 'To‘g‘ri javob: <strong>' + item.o[item.a] + '</strong>' : '✅ To‘g‘ri';
+            reviewHtml += '<div class="review-item ' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '"><strong>' + item.q + '</strong><br>Sizning javobingiz: ' + ansText + '<br>' + statusText + '</div>';
+        }
+
+        var percent = Math.round((score / total) * 100);
+        var studentFinal = name || "Noma'lum o'quvchi";
+
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('res-name').textContent = 'O‘quvchi: ' + studentFinal;
+        document.getElementById('res-score').textContent = score + ' / ' + total + ' ball';
+        document.getElementById('res-percent').textContent = 'Natija: ' + percent + '%';
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0, 0);
+
+        var msg = "📝 YANGI TEST NATIJASI! (52-maktab)\n\n" +
+                  "👤 O‘quvchi: " + studentFinal + "\n" +
+                  "🏫 Sinf: 5-sinf\n" +
+                  "📚 Mavzu: " + currentTest.title + "\n" +
+                  "📊 Natija: " + score + " / " + total + " ball (" + percent + "%)\n" +
+                  "🕒 Vaqt: " + new Date().toLocaleString('uz-UZ');
+
+        var url = "https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg);
+        fetch(url).then(function(res) {
+            document.getElementById('tg-status').textContent = "✅ Natija ustozning Telegramiga yuborildi!";
+        }).catch(function(err) {
+            document.getElementById('tg-status').textContent = "⚠️ Natija hisoblandi (Telegramga ulanishda xatolik).";
+        });
+    }
+
+    renderTopics();
+</script>
+</body>
+</html>

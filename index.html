@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baxmal tumani 52-maktab | Sinflar kesimida testlar bazasi</title>
+    <style>
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: radial-gradient(circle at top, #dbeafe 0%, #bfdbfe 45%, #93c5fd 100%);
+            margin: 0;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .poster-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: 26px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+        .top-header {
+            background: linear-gradient(90deg, #1d4ed8 0%, #1e3a8a 50%, #1d4ed8 100%);
+            color: #fff;
+            padding: 16px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid #facc15;
+        }
+        .emblem-box {
+            width: 66px;
+            height: 66px;
+            background: radial-gradient(circle, #fef08a, #f59e0b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            border: 3px solid #fff;
+            flex-shrink: 0;
+        }
+        .top-center { text-align: center; padding: 0 15px; }
+        .top-center h2 { margin: 0; font-size: 28px; font-weight: 800; }
+        .top-center p { margin: 5px 0 0 0; font-size: 16px; color: #e0f2fe; font-weight: 600; }
+        .motto-box { text-align: right; font-style: italic; font-weight: 800; font-size: 18px; color: #fef08a; line-height: 1.25; flex-shrink: 0; }
+        .middle-stage {
+            display: grid;
+            grid-template-columns: 165px 1fr 165px;
+            gap: 18px;
+            padding: 20px 22px 10px 22px;
+            align-items: center;
+            background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
+        }
+        .side-col { display: flex; flex-direction: column; gap: 12px; }
+        .it-card {
+            background: #ffffff;
+            border: 2px solid #bae6fd;
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(2, 132, 199, 0.12);
+            transition: transform 0.3s;
+        }
+        .it-card:hover { transform: scale(1.06); border-color: #2563eb; }
+        .it-icon {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 6px auto;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .it-card span { display: block; font-size: 13px; font-weight: 700; color: #1e3a8a; }
+        .center-hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #ffffff;
+            box-shadow: 0 12px 30px rgba(30, 58, 138, 0.2);
+            height: 290px;
+        }
+        .center-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-badge-left, .hero-badge-right {
+            position: absolute;
+            bottom: 14px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .hero-badge-left { left: 14px; }
+        .hero-badge-right { right: 14px; background: rgba(37, 99, 235, 0.88); }
+        .banner-ribbon {
+            margin: 8px 22px 18px 22px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #1e3a8a 100%);
+            border-radius: 18px;
+            padding: 16px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+            border: 3px solid #93c5fd;
+        }
+        .ribbon-book { font-size: 36px; }
+        .ribbon-text { text-align: center; }
+        .ribbon-text .teacher { font-size: 16px; font-weight: 600; color: #e0f2fe; margin-bottom: 4px; }
+        .ribbon-text h1 { margin: 0; font-size: 30px; font-weight: 900; color: #facc15; text-transform: uppercase; }
+        .bottom-classes {
+            padding: 0 22px 24px 22px;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+        }
+        .sinf-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px 8px;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+        .sinf-box:hover {
+            transform: translateY(-7px);
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 12px 22px rgba(37, 99, 235, 0.22);
+        }
+        .sinf-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .sinf-box h3 { margin: 0 0 4px 0; font-size: 19px; font-weight: 800; color: #1e3a8a; }
+        .sinf-box p { margin: 0; font-size: 12px; color: #475569; font-weight: 600; }
+        @media (max-width: 1024px) {
+            .middle-stage { grid-template-columns: 1fr; }
+            .side-col { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+            .bottom-classes { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+<div class="poster-wrapper">
+    <div class="top-header">
+        <div class="emblem-box">📘</div>
+        <div class="top-center">
+            <h2>Baxmal tumani 52-maktab</h2>
+            <p>— Informatika fani o‘qituvchisi —</p>
+        </div>
+        <div class="motto-box">Bilim –<br>kelajak kalitidir!</div>
+    </div>
+
+    <div class="middle-stage">
+        <div class="side-col">
+            <div class="it-card"><div class="it-icon">💻</div><span>Dasturlash</span></div>
+            <div class="it-card"><div class="it-icon">🌐</div><span>Kompyuter tarmoqlari</span></div>
+            <div class="it-card"><div class="it-icon">🔐</div><span>Kiberxavfsizlik</span></div>
+        </div>
+
+        <div class="center-hero">
+            <img src="maktab.jpg" onerror="this.src='maktab.png'" alt="Baxmal tumani 52-maktab">
+            <div class="hero-badge-left">🖥️ Zamonaviy axborot texnologiyalari</div>
+            <div class="hero-badge-right">📚 Onlayn bilim sinovi</div>
+        </div>
+
+        <div class="side-col">
+            <div class="it-card"><div class="it-icon">🤖</div><span>Sun’iy intellekt</span></div>
+            <div class="it-card"><div class="it-icon">🗄️</div><span>Ma’lumotlar bazasi</span></div>
+            <div class="it-card"><div class="it-icon">⚙️</div><span>Algoritmlash</span></div>
+        </div>
+    </div>
+
+    <div class="banner-ribbon">
+        <div class="ribbon-book">📖</div>
+        <div class="ribbon-text">
+            <div class="teacher">Baxmal tumani 52-maktab Informatika fani o‘qituvchisi <strong>Yusupov Qobil Baxrom o‘g‘li</strong></div>
+            <h1>Sinflar kesimida testlar bazasi</h1>
+        </div>
+        <div class="ribbon-book">📖</div>
+    </div>
+
+    <div class="bottom-classes">
+        <a href="5sinf.html" class="sinf-box"><div class="sinf-icon">🖥️</div><h3>5-sinf</h3><p>Informatika<br>(34 mavzu)</p></a>
+        <a href="6sinf.html" class="sinf-box"><div class="sinf-icon">📊</div><h3>6-sinf</h3><p>Informatika<br>(34 mavzu)</p></a>
+        <a href="7sinf.html" class="sinf-box"><div class="sinf-icon">🎬</div><h3>7-sinf</h3><p>Informatika<br>(34 mavzu)</p></a>
+        <a href="8sinf.html" class="sinf-box"><div class="sinf-icon">🌐</div><h3>8-sinf</h3><p>Informatika<br>(34 mavzu)</p></a>
+        <a href="9sinf.html" class="sinf-box"><div class="sinf-icon">🛡️</div><h3>9-sinf</h3><p>Informatika<br>(68 mavzu)</p></a>
+        <a href="10sinf.html" class="sinf-box"><div class="sinf-icon">🗄️</div><h3>10-sinf</h3><p>Informatika<br>(68 mavzu)</p></a>
+        <a href="11sinf.html" class="sinf-box"><div class="sinf-icon">🤖</div><h3>11-sinf</h3><p>Informatika<br>(68 mavzu)</p></a>
+    </div>
+</div>
+</body>
+</html>

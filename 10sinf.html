@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-sinf Informatika | Testlar bazasi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); }
+        .btn-back { display: inline-block; text-decoration: none; background: #64748b; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: bold; margin-bottom: 20px; border: none; cursor: pointer; }
+        .btn-back:hover { background: #475569; }
+        h1 { color: #1e3a8a; margin: 0 0 5px 0; font-size: 24px; }
+        .subtitle { color: #64748b; margin-bottom: 20px; font-size: 14px; }
+        .topic-card { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; margin-bottom: 12px; border-radius: 10px; border: 2px solid #e2e8f0; transition: 0.2s; }
+        .topic-open { background: #eff6ff; border-color: #3b82f6; cursor: pointer; }
+        .topic-open:hover { background: #dbeafe; transform: translateY(-2px); }
+        .topic-locked { background: #f8fafc; border-color: #cbd5e1; opacity: 0.7; cursor: not-allowed; }
+        .topic-info h3 { margin: 0 0 4px 0; font-size: 16px; color: #0f172a; }
+        .topic-info p { margin: 0; font-size: 13px; color: #475569; }
+        .badge { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; white-space: nowrap; margin-left: 10px; }
+        .badge-open { background: #2563eb; color: #fff; }
+        .badge-locked { background: #94a3b8; color: #fff; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; background: #e0e7ff; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px; font-weight: bold; color: #1e40af; position: sticky; top: 10px; z-index: 100; }
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-weight: bold; margin-bottom: 8px; }
+        .input-group input { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        .question-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+        .question-title { font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+        .options label { display: block; padding: 10px 14px; margin-bottom: 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+        .options label:hover { background: #eff6ff; border-color: #3b82f6; }
+        .options input { margin-right: 10px; transform: scale(1.2); }
+        .btn { display: block; width: 100%; padding: 15px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .btn:hover { background: #1d4ed8; }
+        #result-box { display: none; text-align: center; padding: 25px; background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; }
+        .score-text { font-size: 28px; font-weight: bold; color: #15803d; margin: 10px 0; }
+        .review-item { text-align: left; padding: 12px; margin-top: 10px; border-radius: 8px; font-size: 14px; }
+        .correct-ans { background: #dcfce7; border-left: 5px solid #22c55e; }
+        .wrong-ans { background: #fee2e2; border-left: 5px solid #ef4444; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="topics-screen">
+        <a href="index.html" class="btn-back">← Bosh menyuga (Sinflar ro‘yxatiga) qaytish</a>
+        <h1>10-sinf Informatika — Mavzular ro‘yxati</h1>
+        <div class="subtitle">O‘tilgan mavzuni tanlang (yopiq mavzular dars o‘tilgach ochiladi)</div>
+        <div id="topics-list"></div>
+    </div>
+
+    <div id="quiz-screen" style="display: none;">
+        <button class="btn-back" onclick="backToTopics()">← Mavzular ro‘yxatiga qaytish</button>
+        <h2 id="quiz-title" style="text-align:center; color:#1e3a8a; margin-bottom:5px;"></h2>
+        <div id="quiz-subtitle" style="text-align:center; color:#64748b; margin-bottom:20px;"></div>
+        <div class="header-bar">
+            <span id="q-count"></span>
+            <span id="timer"></span>
+        </div>
+        <div class="input-group">
+            <label for="studentName">O‘quvchining ism-familiyasi va sinfi:</label>
+            <input type="text" id="studentName" placeholder="Masalan: Valiyev Ali, 10-A" required>
+        </div>
+        <div id="questions-container"></div>
+        <button class="btn" onclick="submitQuiz(false)">Testni yakunlash va natijani yuborish</button>
+    </div>
+
+    <div id="result-box">
+        <h2>Test yakunlandi!</h2>
+        <p id="tg-status" style="color: #15803d; font-weight: bold;"></p>
+        <p id="res-name" style="font-size: 18px; font-weight: bold;"></p>
+        <div class="score-text" id="res-score"></div>
+        <p id="res-percent" style="font-size: 18px;"></p>
+        <div id="review-container"></div>
+        <button class="btn" style="margin-top: 20px; background: #475569;" onclick="backToTopics()">Mavzular ro‘yxatiga qaytish</button>
+    </div>
+</div>
+
+<script>
+    var BOT_TOKEN = "9229028168:AAFzhYxqYIofqNizAy0_uv-hr6KTfw1Bj8E";
+    var CHAT_ID = "873496314";
+
+    var topicsData = [
+        { title: "1-dars. Ma’lumot, axborot va bilimlar bazasi. Ma’lumot manbasi. Bevosita va bilvosita manbalardan ma’lumot to‘plashning afzallik hamda kamchiliklari", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "2-dars. Kod berish, kodlash va shifrlash. Ma’lumotlarni kodlashning afzallik va kamchiliklari. Simmetrik va asimmetrik shifrlash usullari", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "3-dars. Ma’lumotlarning to‘g‘riligini tekshirish", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "4-dars. Vizual tekshirish va ma’lumotlarni ikki marta kiritish", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "5-dars. Apparat ta’minot. Ichki va tashqi qurilmalar", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "6-dars. Xotira qurilmalari. Tizimli dasturiy ta’minot. Drayverlar", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "7-dars. Amaliy dasturiy ta’minot. Fotosuratni tahrirlash dasturiy ta’minoti", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "8-dars. Video tahrirlash dasturiy ta’minoti. Veb sahifa ishlab chiqish dasturiy ta’minoti", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "9-dars. Foydalanuvchi interfeysi dizaynidagi boshqaruv elementlari. Utilit dasturlar. Buyurtma yoki tayyor dasturiy ta’minot", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "10-dars. Loyiha (amaliy) ishi", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "11-dars. Nazorat ishi", desc: "1-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "12-dars. Sensorlar. Harakat va bosim sensorlari, Namlik, harorat va yorug‘lik sensorlari", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "13-dars. Elektron xavfsizlik tushunchasi", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "14-dars. Phishing, Pharming, Vishing, Troyan, Worm, Spyware, Rootkit, Adware, Ransomware tushunchalari va xavfsizlikni ta’minlash", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "15-dars. Salomatlik va xavfsizlik", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "16-dars. Raqamli tengsizlik tushunchasi va sabablari, Sanoati rivojlangan va rivojlanmagan hududlar, Ijtimoiy-iqtisodiy guruhlar", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "17-dars. Nazorat ishi", desc: "1-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "18-dars. Samarasi yuqori va past bo‘lgan texnologiyalar. Turli davlatlardagi holatlarni o‘rganish", desc: "1-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "19-dars. Tarmoq kompyuterlari. Lokal hududiy (Local area networks) va global hududiy tarmoq (Wide area networks)", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "20-dars. Kliyent-server va peer-to-peer tarmoqlari", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "21-dars. Virtual shaxsiy tarmoq (VPN)", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "22-dars. Intranet va ekstranet. Internet va uning xususiyatlari", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+
+        { title: "23-dars. Internetda muloqot qilish. Mobil tarmoqlar", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "24-dars. Video va veb konferensiya. Videokonferensiyaning jamiyatga ta’siri", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "25-dars. Nazorat ishi", desc: "2-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "26-dars. Ekspert tizim haqida", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "27-dars. Bilimlar bazasi va yakunlovchi mexanizm", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "28-dars. Foydalanuvchi interfeysi", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "29-dars. Ekspert tizimlardan foydalanish", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "30-dars. Ma’lumotlarni qayta ishlash tizimlari", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "31-dars. Nazorat ishi", desc: "2-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "32-dars. Real vaqt rejimida qayta ishlash tizimi", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "33-dars. Elektron jadval yaratish. Qatorlar va ustunlarni tahrirlash", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "34-dars. Elektron jadval xavfsizligi", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "35-dars. Panel va oynalarni interfeysga mahkamlash", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "36-dars. Elektron jadvalni formatlash. Shartli formatlash", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "37-dars. Formula va funksiyalarni yaratish. Katakka absolyut va nisbiy murojaat", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "38-dars. Nomlangan katak va diapazon", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "39-dars. Yaxlitlash funksiyalari", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "40-dars. Sana va vaqtga oid funksiyalar. Shartli funksiyalar. Qidirish funksiyalari", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "41-dars. INDEX va MATCH funksiyalari", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "42-dars. Shartli statistik funksiyalar", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "43-dars. Nazorat ishi", desc: "3-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "44-dars. Validatsiya qoidalari", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "45-dars. Elektron jadvalga qo‘llanadigan validatsiya", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "46-dars. Ma’lumotlar kiritilishini tekshirish", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "47-dars. Ma’lumotlarni filtrlash va saralash", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "48-dars. Jamlovchi jadvallar va diagrammalar", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "49-dars. Ma’lumotlarni import va eksport qilish", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "50-dars. Grafik va diagrammalar. Modellashtirish. Simulyatorlar", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "51-dars. Nazorat ishi", desc: "3-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "52-dars. Takrorlash", desc: "3-chorak", time: 15, status: "yopiq", questions: [] },
+
+        { title: "53-dars. Ma’lumotlar bazasini yaratish. Ma’lumot turlari va katak hajmlari. Uch tomonlama bog‘lanish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "54-dars. Birga-bir va birga-ko‘p bog‘lanish. Ko‘pga-ko‘p bog‘lanish. Bog‘lanishlar yaratish va foydalanish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "55-dars. Oddiy yozuvli va relyatsion ma’lumotlar bazasi o‘rtasidagi farq", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "56-dars. Ma’lumotlarni import qilish. Relyatsion ma’lumotlar bazasini yaratish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "57-dars. Kalitlar. Murakkab kalit. Tashqi kalit", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "58-dars. Bog‘lanishlar yaxlitligi. Ma’lumotlar validatsiyasi va verifikatsiyasi", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "59-dars. Qidirish amallari. Murakkab querylar. Ichki va jamlanma querylar", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "60-dars. Statik va dinamik parametrlar. Ma’lumotlar bazasi doirasida hisoblashlarni amalga oshirish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "61-dars. Nazorat ishi", desc: "4-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "62-dars. Ma’lumotlarni saralash. Ma’lumot kiritish formalari", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "63-dars. Hisobotlar. Ma’lumotlarni eksport qilish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "64-dars. Formni normallashtirish. Ma’lumotlar bazasini 3NFga normallashtirish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "65-dars. Ma’lumotlar lug‘ati. Ma’lumot turlari. Fayl va ma’lumotlarni boshqarish", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "66-dars. Bevosita fayldan foydalanish. Boshqaruv axborot tizimi (MIS)", desc: "4-chorak", time: 15, status: "yopiq", questions: [] },
+        { title: "67-dars. Nazorat ishi", desc: "4-chorak", time: 20, status: "yopiq", questions: [] },
+        { title: "68-dars. Takrorlash", desc: "4-chorak", time: 15, status: "yopiq", questions: [] }
+    ];
+
+    var currentTest = null;
+    var countdown = null;
+
+    function renderTopics() {
+        var list = document.getElementById('topics-list');
+        list.innerHTML = '';
+        for (var i = 0; i < topicsData.length; i++) {
+            var t = topicsData[i];
+            var isOpen = (t.status === "ochiq" && t.questions.length > 0);
+            var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
+            var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
+            var badgeText = isOpen ? "Ochiq (" + t.questions.length + " savol →)" : "🔒 Yopiq";
+            var clickAttr = isOpen ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali o‘tilmagan yoki test joylanmagan!\')"';
+
+            list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
+        }
+    }
+
+    function backToTopics() {
+        clearInterval(countdown);
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('topics-screen').style.display = 'block';
+        renderTopics();
+        window.scrollTo(0, 0);
+    }
+
+    function startTest(index) {
+        currentTest = topicsData[index];
+        document.getElementById('topics-screen').style.display = 'none';
+        document.getElementById('result-box').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        document.getElementById('quiz-title').textContent = "10-sinf | " + currentTest.title;
+        document.getElementById('quiz-subtitle').textContent = currentTest.desc;
+        document.getElementById('q-count').textContent = "Savollar: " + currentTest.questions.length + " ta";
+
+        var container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        for (var i = 0; i < currentTest.questions.length; i++) {
+            var item = currentTest.questions[i];
+            var opts = '';
+            for (var j = 0; j < item.o.length; j++) {
+                opts += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + item.o[j] + '</label>';
+            }
+            container.innerHTML += '<div class="question-card"><div class="question-title">' + item.q + '</div><div class="options">' + opts + '</div></div>';
+        }
+
+        var timeLeft = currentTest.time * 60;
+        var timerDisplay = document.getElementById('timer');
+        clearInterval(countdown);
+        countdown = setInterval(function() {
+            var m = Math.floor(timeLeft / 60);
+            var s = timeLeft % 60;
+            timerDisplay.textContent = 'Vaqt: ' + m + ':' + (s < 10 ? '0' + s : s);
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                submitQuiz(true);
+            }
+            timeLeft--;
+        }, 1000);
+        window.scrollTo(0, 0);
+    }
+
+    function submitQuiz(auto) {
+        var name = document.getElementById('studentName').value.trim();
+        if (!name && !auto) {
+            alert('Iltimos, avval ism-familiyangiz va sinfingizni kiriting!');
+            document.getElementById('studentName').focus();
+            return;
+        }
+        clearInterval(countdown);
+        var score = 0;
+        var reviewHtml = '';
+        var total = currentTest.questions.length;
+
+        for (var i = 0; i < total; i++) {
+            var item = currentTest.questions[i];
+            var selected = document.querySelector('input[name="q' + i + '"]:checked');
+            var userAns = selected ? parseInt(selected.value) : -1;
+            var isCorrect = (userAns === item.a);
+            if (isCorrect) score++;
+
+            var ansText = userAns !== -1 ? item.o[userAns] : 'Belgilanmagan';
+            var statusText = !isCorrect ? 'To‘g‘ri javob: <strong>' + item.o[item.a] + '</strong>' : '✅ To‘g‘ri';
+            reviewHtml += '<div class="review-item ' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '"><strong>' + item.q + '</strong><br>Sizning javobingiz: ' + ansText + '<br>' + statusText + '</div>';
+        }
+
+        var percent = Math.round((score / total) * 100);
+        var studentFinal = name || "Noma'lum o'quvchi";
+
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('res-name').textContent = 'O‘quvchi: ' + studentFinal;
+        document.getElementById('res-score').textContent = score + ' / ' + total + ' ball';
+        document.getElementById('res-percent').textContent = 'Natija: ' + percent + '%';
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0, 0);
+
+        var msg = "📝 YANGI TEST NATIJASI! (52-maktab)\n\n" +
+                  "👤 O‘quvchi: " + studentFinal + "\n" +
+                  "🏫 Sinf: 10-sinf\n" +
+                  "📚 Mavzu: " + currentTest.title + "\n" +
+                  "📊 Natija: " + score + " / " + total + " ball (" + percent + "%)\n" +
+                  "🕒 Vaqt: " + new Date().toLocaleString('uz-UZ');
+
+        var url = "https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg);
+        fetch(url).then(function(res) {
+            document.getElementById('tg-status').textContent = "✅ Natija ustozning Telegramiga yuborildi!";
+        }).catch(function(err) {
+            document.getElementById('tg-status').textContent = "⚠️ Natija hisoblandi (Telegramga ulanishda xatolik).";
+        });
+    }
+
+    renderTopics();
+</script>
+</body>
+</html>
+

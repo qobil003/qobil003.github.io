@@ -92,7 +92,24 @@
         { title: "10-dars. Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
         { title: "11-dars. Pencil va Brush uskunalaridan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
         { title: "12-dars. Chiziqning qalinligi va rangini o‘zgartirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
-        { title: "13-dars. Shakllar chizish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
+               { title: "13-dars. Shakllar chizish", desc: "1-yarim yillik | 15 ta test savoli", time: 15, status: "ochiq", questions: [
+            { q: "1. Grafik muharrirda (masalan, Paint dasturida) tayyor geometrik shakllar qaysi bo‘limda joylashgan?", o: ["Brushes (Mo‘yqalamlar)", "Shapes (Shakllar)", "Colors (Ranglar)", "Clipboard (Almashuv buferi)"], a: 1 },
+            { q: "2. Doira yoki kvadrat kabi tekis va to‘g‘ri shakllarni chizish uchun sichqoncha bilan birga klaviaturadagi qaysi tugmani bosib turish kerak?", o: ["Enter", "Shift", "Alt", "Tab"], a: 1 },
+            { q: "3. Chizilayotgan shaklning tashqi chegara (kontur) rangini o‘zgartirish uchun qaysi rang katagi tanlanadi?", o: ["Color 2 (2-rang)", "Color 1 (1-rang)", "Edit colors", "Eraser"], a: 1 },
+            { q: "4. Shaklning ichki qismini bo‘yash (to‘ldirish) rangini belgilash uchun qaysi katak tanlanadi?", o: ["Color 1 (1-rang)", "Color 2 (2-rang)", "Size (O‘lcham)", "Select (Belgilash)"], a: 1 },
+            { q: "5. Ko‘pburchak shaklini chizish uchun 'Shapes' panelidan qaysi uskuna tanlanadi?", o: ["Oval (Ellips)", "Polygon (Ko‘pburchak)", "Triangle (Uchburchak)", "Star (Yulduzcha)"], a: 1 },
+            { q: "6. Chizilgan shakl ichini bir xil rang bilan bo‘yash uchun qaysi uskunadan foydalaniladi?", o: ["Pencil (Qalam)", "Fill with color (Rang quyish / Chelakcha)", "Magnifier (Lupa)", "Text (Matn)"], a: 1 },
+            { q: "7. Chizilayotgan shaklning chiziq qalinligini qaysi tugma orqali o‘zgartirish mumkin?", o: ["Outline (Kontur)", "Size (O‘lcham / Qalinlik)", "Fill (To‘ldirish)", "Rotate (Aylantirish)"], a: 1 },
+            { q: "8. Shakl ichini rang bilan to‘ldirish usulini (masalan, yaxlit rang yoki akvarel) sozlash uchun qaysi tugma bosiladi?", o: ["Outline (Kontur)", "Fill (To‘ldirish)", "Crop (Qirqish)", "Resize (O‘lchamini o‘zgartirish)"], a: 1 },
+            { q: "9. Chizilgan shaklda xatolik yuz bersa, oxirgi harakatni bekor qilish uchun klaviaturada qaysi tugmalar birikmasi bosiladi?", o: ["Ctrl + S", "Ctrl + Z", "Ctrl + C", "Ctrl + P"], a: 1 },
+            { q: "10. Shakl chizilayotganda uning atrofidagi nuqtali ramka (uzuk-uzuk chiziq) nimani anglatadi?", o: ["Shakl o‘chib ketganini", "Shaklning o‘lchamini va joyini hali o‘zgartirish mumkinligini", "Rasm saqlanganini", "Rang tanlanmaganini"], a: 1 },
+            { q: "11. Uchburchak chizish uchun 'Shapes' panelida nechta turdagi uchburchak uskunasi mavjud?", o: ["1 ta (faqat teng tomonli)", "2 ta (oddiy uchburchak va to‘g‘ri burchakli uchburchak)", "4 ta", "Umuman uchburchak yo‘q"], a: 1 },
+            { q: "12. Chizilgan shaklni bir joydan ikkinchi joyga ko‘chirish uchun avval qaysi uskuna bilan belgilab olish kerak?", o: ["Pencil (Qalam)", "Select (Belgilash)", "Color picker (Pipetka)", "Brush (Mo‘yqalam)"], a: 1 },
+            { q: "13. Shakllar yordamida uy chizishda tom qismi uchun qaysi shakl eng mos keladi?", o: ["Oval (Ellips)", "Triangle (Uchburchak)", "Cloud callout (Bulutcha)", "Heart (Yurakcha)"], a: 1 },
+            { q: "14. Tayyor chizilgan shakllar kompozitsiyasini kompyuter xotirasiga saqlash uchun qaysi menyuga kiriladi?", o: ["View -> Zoom", "File -> Save (yoki Ctrl + S)", "Home -> Paste", "Home -> Rotate"], a: 1 },
+            { q: "15. Shaklning chegara chizig‘i umuman ko‘rinmasligi uchun 'Outline' menyusidan qaysi band tanlanadi?", o: ["Solid color", "No outline (Kontursiz)", "Crayon", "Marker"], a: 1 }
+        ] },
+
         { title: "14-dars. Tasvir qismlaridan nusxa olish, kesib tashlash yoki joylashtirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
         { title: "15-dars. Nazorat ishi", desc: "1-yarim yillik", time: 20, status: "yopiq", questions: [] },
         { title: "16-dars. Eraser uskunasi. Tasvirni saqlash", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
@@ -116,8 +133,20 @@
         { title: "34-dars. Takrorlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] }
     ];
 
-    var currentTest = null;
+        var currentTest = null;
+    var activeQuestions = [];
     var countdown = null;
+
+    function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+        }
+        return copy;
+    }
 
     function renderTopics() {
         var list = document.getElementById('topics-list');
@@ -152,24 +181,44 @@
         document.getElementById('quiz-subtitle').textContent = currentTest.desc;
         document.getElementById('q-count').textContent = "Savollar: " + currentTest.questions.length + " ta";
 
+        var shuffledQ = shuffleArray(currentTest.questions);
+        activeQuestions = [];
+
         var container = document.getElementById('questions-container');
         container.innerHTML = '';
-        for (var i = 0; i < currentTest.questions.length; i++) {
-            var item = currentTest.questions[i];
-            var opts = '';
+
+        for (var i = 0; i < shuffledQ.length; i++) {
+            var item = shuffledQ[i];
+            var cleanText = item.q.replace(/^\d+\.\s*/, '');
+            var optionObjs = [];
             for (var j = 0; j < item.o.length; j++) {
-                opts += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + item.o[j] + '</label>';
+                optionObjs.push({ text: item.o[j], isCorrect: (j === item.a) });
             }
-            container.innerHTML += '<div class="question-card"><div class="question-title">' + item.q + '</div><div class="options">' + opts + '</div></div>';
+            var shuffledOpts = shuffleArray(optionObjs);
+            var newCorrectIndex = 0;
+            var newOptsArray = [];
+
+            for (var k = 0; k < shuffledOpts.length; k++) {
+                newOptsArray.push(shuffledOpts[k].text);
+                if (shuffledOpts[k].isCorrect) newCorrectIndex = k;
+            }
+
+            activeQuestions.push({ q: (i + 1) + ". " + cleanText, o: newOptsArray, a: newCorrectIndex });
+
+            var optsHtml = '';
+            for (var m = 0; m < newOptsArray.length; m++) {
+                optsHtml += '<label><input type="radio" name="q' + i + '" value="' + m + '"> ' + newOptsArray[m] + '</label>';
+            }
+            container.innerHTML += '<div class="question-card"><div class="question-title">' + (i + 1) + '. ' + cleanText + '</div><div class="options">' + optsHtml + '</div></div>';
         }
 
         var timeLeft = currentTest.time * 60;
         var timerDisplay = document.getElementById('timer');
         clearInterval(countdown);
         countdown = setInterval(function() {
-            var m = Math.floor(timeLeft / 60);
-            var s = timeLeft % 60;
-            timerDisplay.textContent = 'Vaqt: ' + m + ':' + (s < 10 ? '0' + s : s);
+            var min = Math.floor(timeLeft / 60);
+            var sec = timeLeft % 60;
+            timerDisplay.textContent = 'Vaqt: ' + min + ':' + (sec < 10 ? '0' + sec : sec);
             if (timeLeft <= 0) {
                 clearInterval(countdown);
                 submitQuiz(true);
@@ -189,27 +238,44 @@
         clearInterval(countdown);
         var score = 0;
         var reviewHtml = '';
-        var total = currentTest.questions.length;
+        var total = activeQuestions.length;
 
         for (var i = 0; i < total; i++) {
-            var item = currentTest.questions[i];
+            var item = activeQuestions[i];
             var selected = document.querySelector('input[name="q' + i + '"]:checked');
             var userAns = selected ? parseInt(selected.value) : -1;
             var isCorrect = (userAns === item.a);
-            if (isCorrect) score++;
 
-            var ansText = userAns !== -1 ? item.o[userAns] : 'Belgilanmagan';
-            var statusText = !isCorrect ? 'To‘g‘ri javob: <strong>' + item.o[item.a] + '</strong>' : '✅ To‘g‘ri';
-            reviewHtml += '<div class="review-item ' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '"><strong>' + item.q + '</strong><br>Sizning javobingiz: ' + ansText + '<br>' + statusText + '</div>';
+            if (isCorrect) {
+                score++;
+            } else {
+                var ansText = userAns !== -1 ? item.o[userAns] : 'Belgilanmagan';
+                reviewHtml += '<div class="review-item wrong-ans">' +
+                              '<strong>' + item.q + '</strong><br>' +
+                              'Sizning javobingiz: ' + ansText + '<br>' +
+                              '❌ <strong>Noto‘g‘ri</strong> — darslikdan ushbu savolni qayta ko‘rib chiqing!' +
+                              '</div>';
+            }
+        }
+
+        if (score === total) {
+            reviewHtml = '<div class="review-item correct-ans" style="text-align:center; font-weight:bold;">🎉 Barakalla! Barcha savollarga to‘g‘ri javob berdingiz!</div>';
+        } else {
+            reviewHtml = '<h3 style="text-align:left; color:#b91c1c; margin-top:20px;">Xato qilingan savollar (' + (total - score) + ' ta):</h3>' + reviewHtml;
         }
 
         var percent = Math.round((score / total) * 100);
+        var grade = "2 (Qoniqarsiz)";
+        if (percent >= 86) { grade = "5 (A’lo)"; }
+        else if (percent >= 71) { grade = "4 (Yaxshi)"; }
+        else if (percent >= 56) { grade = "3 (Qoniqarli)"; }
+
         var studentFinal = name || "Noma'lum o'quvchi";
 
         document.getElementById('quiz-screen').style.display = 'none';
         document.getElementById('result-box').style.display = 'block';
         document.getElementById('res-name').textContent = 'O‘quvchi: ' + studentFinal;
-        document.getElementById('res-score').textContent = score + ' / ' + total + ' ball';
+        document.getElementById('res-score').textContent = score + ' / ' + total + ' ball — Baho: ' + grade;
         document.getElementById('res-percent').textContent = 'Natija: ' + percent + '%';
         document.getElementById('review-container').innerHTML = reviewHtml;
         window.scrollTo(0, 0);
@@ -219,9 +285,10 @@
                   "🏫 Sinf: 5-sinf\n" +
                   "📚 Mavzu: " + currentTest.title + "\n" +
                   "📊 Natija: " + score + " / " + total + " ball (" + percent + "%)\n" +
+                  "🏅 Baho: " + grade + "\n" +
                   "🕒 Vaqt: " + new Date().toLocaleString('uz-UZ');
 
-        var url = "https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg);
+        var url = "https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg);
         fetch(url).then(function(res) {
             document.getElementById('tg-status').textContent = "✅ Natija ustozning Telegramiga yuborildi!";
         }).catch(function(err) {

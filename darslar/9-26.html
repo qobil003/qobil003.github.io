@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26-dars. Elektron xavfsizlik | 9-sinf Informatika</title>
+<style>
+:root{--bg1:#020b1c;--bg2:#06204a;--sky:#8fdcff;--sky2:#c9f0ff;--gold:#ffd86b;--glow:rgba(143,220,255,.5);--card:rgba(10,40,80,.55)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+html{color-scheme:dark}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--sky2);background:radial-gradient(ellipse at 50% 15%,var(--bg2),var(--bg1) 75%);background-color:var(--bg1);
+display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;font-size:clamp(.8rem,1.6vw,1rem);letter-spacing:.08em;text-transform:uppercase}
+header a,header button{color:var(--sky2);text-decoration:none;background:var(--card);border:1px solid var(--glow);border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
+header b{color:var(--gold)}
+main{flex:1;min-height:0;position:relative}
+.s{position:absolute;inset:0;padding:10px 6vw 20px;display:none;overflow-y:auto;animation:in .4s ease}
+.s.on{display:flex;flex-direction:column;justify-content:center}
+@keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+h1,h2{text-transform:uppercase;letter-spacing:.04em;color:#fff;text-shadow:0 0 22px var(--glow),0 4px 0 #1a5a86}
+h1{font-size:clamp(2.4rem,8vw,6rem);line-height:1.05}
+h2{font-size:clamp(1.6rem,4.6vw,3.2rem);margin-bottom:22px}
+.big{font-size:clamp(1.15rem,2.8vw,2rem);line-height:1.5}
+.tag{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(.9rem,2vw,1.4rem);margin-bottom:14px}
+ul.l{list-style:none;padding:0}
+ul.l li{position:relative;padding:14px 18px 14px 56px;margin:12px 0;border-radius:18px;background:var(--card);border:1px solid var(--glow);font-size:clamp(1.1rem,2.6vw,1.9rem);line-height:1.4}
+ul.l li::before{content:attr(data-n);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--gold);color:#3a2a00;font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:850px){.two{grid-template-columns:1fr}}
+.key{border:2px solid #9ad94a;background:rgba(80,140,20,.2);border-radius:20px;padding:18px 24px;margin:6px 0 16px;font-size:clamp(1.1rem,2.6vw,1.9rem)}
+.key b{color:#b9f26a;text-transform:uppercase;letter-spacing:.1em;display:block;font-size:.7em;margin-bottom:4px}
+.tip{margin-top:14px;padding:14px 20px;border-left:5px solid var(--gold);background:rgba(255,216,107,.1);border-radius:0 14px 14px 0;font-size:clamp(1rem,2.2vw,1.5rem)}
+svg{width:100%;height:auto;border-radius:16px;box-shadow:0 0 30px rgba(143,220,255,.25)}
+#cv{width:100%;aspect-ratio:3/2;background:#fff;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:0 0 30px rgba(143,220,255,.3)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tools button{font:inherit;font-size:1rem;color:var(--sky2);background:var(--card);border:1px solid var(--glow);border-radius:12px;padding:8px 14px;cursor:pointer}
+.tools button.on{background:var(--sky);color:#03203f;font-weight:700}
+.sw{width:34px;height:34px;padding:0!important;border-radius:50%!important;border:3px solid #fff!important}
+.sw.on{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:.95rem;opacity:.8;margin-top:8px}
+.dot{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-right:8px;vertical-align:-.05em}
+.go{display:inline-block;margin:12px 12px 0 0;padding:16px 30px;border-radius:999px;font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:800;text-decoration:none;color:#3a2a00;background:linear-gradient(180deg,#ffe58f,#e8a90c);box-shadow:0 6px 0 #8a6508,0 0 30px rgba(255,200,60,.5)}
+.go.alt{color:var(--sky2);background:var(--card);border:1px solid var(--glow);box-shadow:none}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px}
+footer button{font:inherit;font-size:clamp(1rem,2vw,1.3rem);font-weight:700;color:#03203f;background:linear-gradient(180deg,#c9f0ff,#4fb4ec);border:0;border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 5px 0 #226fa0}
+footer button:disabled{opacity:.35;cursor:default}
+#dots{display:flex;gap:8px}
+#dots i{width:12px;height:12px;border-radius:50%;background:rgba(143,220,255,.3);cursor:pointer}
+#dots i.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid4{grid-template-columns:1fr}}
+.card{padding:16px 20px;border-radius:18px;background:var(--card);border:1px solid var(--glow);font-size:clamp(1rem,2.2vw,1.5rem);line-height:1.4}
+.card b{color:var(--gold);display:block;font-size:1.1em;margin-bottom:4px}
+.card b.bad{color:#ff8a80}.card b.good{color:#8ef08e}
+.meter{height:14px;border-radius:9px;background:rgba(143,220,255,.2);overflow:hidden;margin:12px 0}
+.meter i{display:block;height:100%;width:0;background:#e53935;transition:width .3s,background .3s}
+#pw{width:100%;padding:14px 18px;font-size:clamp(1.1rem,2.4vw,1.6rem);border-radius:14px;border:2px solid var(--glow);background:#fff;color:#111}
+.chk{list-style:none;padding:0;font-size:clamp(1.1rem,2.4vw,1.8rem)}
+.chk li{margin:10px 0;padding-left:34px;position:relative;opacity:.7}
+.chk li::before{content:"✗";position:absolute;left:0;color:#ff8a80}
+.chk li.ok{opacity:1;color:#8ef08e}.chk li.ok::before{content:"✓";color:#8ef08e}
+.g3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3{grid-template-columns:1fr}}
+.g3 .card{font-size:clamp(.95rem,1.8vw,1.25rem)}
+.card.col{border-left:12px solid var(--c)}
+@media(max-height:700px){ul.l li{padding:9px 16px 9px 52px;margin:8px 0;font-size:clamp(1rem,2.1vw,1.45rem)}
+.key{padding:12px 18px;font-size:clamp(1rem,2.1vw,1.45rem)}h2{margin-bottom:12px;font-size:clamp(1.4rem,3.6vw,2.4rem)}
+.card{padding:12px 16px;font-size:clamp(.95rem,1.9vw,1.3rem)}.tip{padding:10px 16px;font-size:clamp(.95rem,1.9vw,1.25rem)}.big{font-size:clamp(1.05rem,2.3vw,1.5rem)}.s{padding-top:4px;padding-bottom:10px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../9sinf.html">← Mavzular</a>
+  <span>9-sinf · <b>26-dars</b> · <span id="cnt"></span></span>
+  <button id="fs" type="button">⛶ To‘liq ekran</button>
+</header>
+
+<main>
+<!-- 1 -->
+<section class="s on">
+  <div class="tag">9-sinf · Informatika · 8-bob</div>
+  <h1>26-dars.<br>Elektron xavfsizlik</h1>
+  <p class="big" style="margin-top:24px">Xavfsizlik muammolari. Elektron xavfsizlik. Ma’lumotlar xavfsizligi</p>
+</section>
+<!-- 2 -->
+<section class="s">
+  <h2>Bugun o‘rganamiz</h2>
+  <ul class="l">
+    <li data-n="1">Elektron xavfsizlik nima va qanday xatarlar bor</li>
+    <li data-n="2">Shaxsiy ma’lumotlar va brauzer sozlamalari</li>
+    <li data-n="3">Ma’lumotlar xavfsizligi: xakerlik, parol, shifrlash, sertifikat</li>
+    <li data-n="4">Phishing, pharming, vishing va smishing hujumlaridan himoyalanish</li>
+  </ul>
+</section>
+<!-- 3 -->
+<section class="s">
+  <h2>Texnik xavfsizlik</h2>
+  <ul class="l">
+    <li data-n="1">Kompyuter, monitor va printer komponentlarida zaharli moddalar bo‘lishi mumkin</li>
+    <li data-n="2">Eskirgan qurilmani chiqindiga tashlamasdan, to‘g‘ri utilizatsiya qilish kerak</li>
+    <li data-n="3">Kompyuter xonasida xavfsizlik texnikasi talablariga amal qiling</li>
+  </ul>
+</section>
+<!-- 4 -->
+<section class="s">
+  <h2>Elektron xavfsizlik</h2>
+  <div class="key"><b>Kalit so‘z</b>Elektron xavfsizlik (E-safety) — internet va mobil telefon kabi aloqa vositalaridan foydalanayotgan har kimni zarardan himoya qilish.</div>
+  <div class="grid4">
+    <div class="card"><b>Noqonuniy yoki nomaqbul kontent</b>mualliflik huquqi muammolari, plagiat, nomaqbul rasmlar</div>
+    <div class="card"><b>Muloqotdagi xatarlar</b>kattalar bilan nomunosib muloqot, tahqirlash, moliyaviy xatarlar</div>
+  </div>
+</section>
+<!-- 5 -->
+<section class="s">
+  <h2>Shaxsiy ma’lumotlar</h2>
+  <div class="key"><b>Kalit so‘z</b>Shaxsiy ma’lumotlar — insonga tegishli bo‘lib, shaxsni aniqlashga imkon beradigan har qanday ma’lumot.</div>
+  <p class="big" style="margin-bottom:12px">Ma’lumotni internetga qo‘yishdan oldin o‘zingizdan so‘rang:</p>
+  <div class="grid4 g4s">
+    <div class="card"><b>1</b>Buni kim ko‘radi?</div>
+    <div class="card"><b>2</b>Bu nima uchun kerak?</div>
+    <div class="card"><b>3</b>Qanday maqsadda ishlatiladi?</div>
+    <div class="card"><b>4</b>Men uchun oqibati qanday bo‘ladi?</div>
+  </div>
+</section>
+<!-- 6 -->
+<section class="s">
+  <h2>Ijtimoiy tarmoqlar</h2>
+  <div class="key"><b>Kalit so‘z</b>Ijtimoiy tarmoqlar — do‘stlar va oila a’zolari bilan onlayn muloqot qilish, o‘xshash qiziqishli odamlarni topish imkonini beruvchi veb saytlar va xizmatlar.</div>
+  <ul class="l">
+    <li data-n="1">Kiber tahqirlash va notanishlar bilan xavfli muloqot yuz berishi mumkin</li>
+    <li data-n="2">Profilingiz hamma uchun ochiq bo‘lsa, ma’lumotlaringiz xavf ostida qoladi</li>
+    <li data-n="3">Xavfsizlik va maxfiylik sozlamalarini o‘zingiz o‘zgartiring</li>
+  </ul>
+</section>
+<!-- 7 -->
+<section class="s">
+  <h2>Brauzer sozlamalari</h2>
+  <div class="grid4 g3">
+    <div class="card"><b>Cookie fayllar</b>Sozlamalaringizni eslab qoladi, faoliyatingizni kuzatishi ham mumkin</div>
+    <div class="card"><b>Do not track</b>Saytlarga kuzatmaslik signalini yuboradi, lekin hamma sayt amal qilmaydi</div>
+    <div class="card"><b>InPrivate</b>Seans ma’lumotini saqlamaydi, oyna yopilganda iz qolmaydi</div>
+    <div class="card"><b>Lokatsiya</b>Joylashuvingizni saytlarga ko‘rsatadi, keraksiz bo‘lsa o‘chiring</div>
+    <div class="card"><b>Pop-up bloker</b>Reklama oynalari o‘z-o‘zidan chiqishini to‘xtatadi</div>
+    <div class="card"><b>Kuzatuvga qarshi himoya</b>Trekerlarni aniqlab, bloklaydi</div>
+  </div>
+</section>
+<!-- 8 -->
+<section class="s">
+  <h2>Ma’lumotlar xavfsizligi</h2>
+  <div class="key"><b>Kalit so‘z</b>Ma’lumotlar xavfsizligi — g‘arazli maqsadda zarar yetkazish ehtimolini kamaytirish uchun ma’lumotlardan erkin foydalanishni cheklash.</div>
+  <div class="grid4">
+    <div class="card"><b>Axborot resurslari</b>O‘g‘irlanishi yoki buzib kirilishini istamaydigan qimmatli ma’lumot</div>
+    <div class="card"><b>Xakerlik</b>Ruxsati bo‘lmagan shaxsning g‘arazli maqsadda tizimga buzib kirishi</div>
+    <div class="card"><b>Tizimni buzib kirish</b>Ma’lumotlarga ruxsatsiz kirishga qaratilgan har qanday urinish</div>
+    <div class="card"><b>Botnet</b>Virus orqali egallangan kompyuterlar tarmog‘i, buzg‘unchi uni boshqaradi</div>
+  </div>
+</section>
+<!-- 9 -->
+<section class="s">
+  <h2>Parol kuchini sinab ko‘ring</h2>
+  <div class="two">
+    <div>
+      <input id="pw" type="text" placeholder="Mashq uchun parol yozing" autocomplete="off">
+      <div class="meter"><i id="bar"></i></div>
+      <p class="big" id="pmsg">Parol yozing</p>
+      <p class="hint">Har bir xizmat uchun alohida, harf, raqam va belgi aralash parol tuzing. Haqiqiy parolingizni yozmang — bu faqat mashq, hech narsa yuborilmaydi.</p>
+    </div>
+    <ul class="chk" id="chk">
+      <li data-k="len">Kamida 8 ta belgi</li>
+      <li data-k="case">Katta va kichik harflar</li>
+      <li data-k="num">Raqam</li>
+      <li data-k="sym">Maxsus belgi</li>
+    </ul>
+  </div>
+</section>
+<!-- 10 -->
+<section class="s">
+  <h2>Biometrik ma’lumotlar</h2>
+  <div class="key"><b>Kalit so‘z</b>Biometrik ma’lumotlar — o‘zgarmaydigan jismoniy belgilarga ko‘ra shaxsni aniqlash uchun ishlatiladigan yozuvlar.</div>
+  <div class="grid4">
+    <div class="card"><b>Fiziologik</b>Barmoq izi, ko‘z qorachig‘i yoki yuzni skanerlash</div>
+    <div class="card"><b>Texnik</b>Imzo, husnixat tahlili va ovoz tonini tanish</div>
+  </div>
+  <div class="tip">Biometrik qurilma skanerlangan namunani bazadagi namuna bilan solishtiradi.</div>
+</section>
+<!-- 11 -->
+<section class="s">
+  <h2>Shifrlash va sertifikat</h2>
+  <div class="key"><b>Kalit so‘z</b>Shifrlash — ma’lumot shunday o‘zgartiriladiki, uni faqat maxfiy kod (kalit)ga ega kishi o‘qiy oladi.</div>
+  <div class="grid4">
+    <div class="card"><b>Raqamli sertifikat</b>Shaxs ismi, elektron pochta manzili, seriya raqami, ommaviy kalit, amal qilish muddati va raqamli imzo</div>
+    <div class="card"><b>SSL protokoli</b>Internetda xabarlarni yuborish xavfsizligini boshqaradi, shifrlangan kanal o‘rnatadi</div>
+  </div>
+</section>
+<!-- 12 -->
+<section class="s">
+  <h2>Sayt xavfsizmi?</h2>
+  <p class="big" style="margin-bottom:14px">Manzil <b style="color:var(--gold)">https://</b> bilan boshlanishini va qulf belgisini tekshiring. Brauzer sertifikat holatini rang bilan ko‘rsatadi:</p>
+  <div class="grid4">
+    <div class="card col" style="--c:#43a047"><b>Yashil</b>Kengaytirilgan tekshiruvdan o‘tgan, aloqa shifrlangan</div>
+    <div class="card col" style="--c:#eceff1"><b>Oq</b>Odatdagi tekshiruvdan o‘tgan</div>
+    <div class="card col" style="--c:#fbc02d"><b>Sariq</b>Sertifikat haqiqiyligini tekshirib bo‘lmaydi</div>
+    <div class="card col" style="--c:#e53935"><b>Qizil</b>Sertifikat eskirgan, haqiqiy emas yoki xato</div>
+  </div>
+</section>
+<!-- 13 -->
+<section class="s">
+  <h2>Firibgarlik usullari</h2>
+  <div class="grid4">
+    <div class="card"><b>Phishing</b>Parol, bank karta kabi maxfiy ma’lumotni firibgarlik yo‘li bilan qo‘lga kiritish</div>
+    <div class="card"><b>Pharming</b>Zararli dastur sizni to‘g‘ri manzil yozsangiz ham soxta saytga yo‘naltiradi (DNS orqali)</div>
+    <div class="card"><b>Vishing</b>Ovozli phishing: telefon orqali karta va bank ma’lumotini so‘rash</div>
+    <div class="card"><b>Smishing</b>Matnli (SMS) xabar bilan javob qaytarishga yoki havolaga o‘tishga undash</div>
+  </div>
+  <div class="tip">DNS server saytning harflardagi nomini raqamli IP-manzilga aylantiradi.</div>
+</section>
+<!-- 14 -->
+<section class="s">
+  <h2>Qanday himoyalanamiz?</h2>
+  <ul class="l">
+    <li data-n="1">Xat yuboruvchisi notanish bo‘lsa, uni ochmang</li>
+    <li data-n="2">Ilova fayl (.exe, .bat, .vbs kabi) zararli bo‘lishi mumkin: ochishdan oldin tekshiring</li>
+    <li data-n="3">Sichqonchani havola ustiga olib borib, URL manzilni ko‘ring</li>
+    <li data-n="4">Telefonda karta yoki bank raqamingiz so‘ralsa, shubha bilan qarang</li>
+    <li data-n="5">Smishing xabarlarga javob bermang</li>
+  </ul>
+</section>
+<!-- 15 -->
+<section class="s">
+  <h2>Xulosa</h2>
+  <ul class="l">
+    <li data-n="1">Shaxsiy ma’lumotni joylashdan oldin o‘ylang, profil va brauzer sozlamalarini tekshiring</li>
+    <li data-n="2">Kuchli parol, shifrlash va https xavfsizlikni oshiradi</li>
+    <li data-n="3">Shubhali xat, SMS va qo‘ng‘iroqlarga ishonmang</li>
+  </ul>
+  <div><a class="go" href="../testlar/t-9-26.html">📝 Testga o‘tish</a><a class="go alt" href="../9sinf.html">← Mavzular ro‘yxati</a></div>
+</section>
+</main>
+
+<footer>
+  <button id="prev" type="button">← Orqaga</button>
+  <div id="dots"></div>
+  <button id="next" type="button">Keyingisi →</button>
+</footer>
+
+<script>
+var S=[].slice.call(document.querySelectorAll('.s')),cur=0,dots=document.getElementById('dots');
+S.forEach(function(_,i){var d=document.createElement('i');d.onclick=function(){go(i)};dots.appendChild(d)});
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));
+  S.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+  [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur)});
+  document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===S.length-1}
+document.getElementById('prev').onclick=function(){go(cur-1)};
+document.getElementById('next').onclick=function(){go(cur+1)};
+addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+document.getElementById('fs').onclick=function(){
+  if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+go(0);
+
+// Parol kuchini tekshirish (faqat shu sahifada, hech narsa yuborilmaydi)
+var pw=document.getElementById('pw'),bar=document.getElementById('bar'),pm=document.getElementById('pmsg'),chk=document.getElementById('chk');
+var NAMES=['Parol yozing','Juda zaif','Zaif','Yaxshi','Kuchli'],COLS=['#e53935','#e53935','#fb8c00','#fbc02d','#43a047'];
+pw.oninput=function(){var v=pw.value,r={len:v.length>=8,case:/[a-z]/.test(v)&&/[A-Z]/.test(v),num:/\d/.test(v),sym:/[^A-Za-z0-9]/.test(v)},n=0;
+  [].forEach.call(chk.children,function(li){var ok=r[li.getAttribute('data-k')];li.classList.toggle('ok',ok);if(ok)n++});
+  if(!v){n=0}
+  bar.style.width=(n*25)+'%';bar.style.background=COLS[n];pm.textContent=NAMES[v?Math.max(n,1):0]};
+</script>
+</body>
+</html>

@@ -172,14 +172,16 @@
         }
         return copy;
     }
- async function renderTopics() {
+async function renderTopics() {
     var list = document.getElementById('topics-list');
     list.innerHTML = '<p style="text-align:center; color:#64748b;">Mavzular yuklanmoqda...</p>';
 
     var mavjudFayllar = [];
     try {
-    var host = "https://api." + "github" + ".com/repos/qobil003/qobil003.github.io/contents/darslar";
-        var res = await fetch(host);
+        var s1 = "https://";
+        var s2 = "api.github";
+        var s3 = ".com/repos/qobil003/qobil003.github.io/contents/darslar";
+        var res = await fetch(s1 + s2 + s3);
         if (res.ok) {
             var files = await res.json();
             mavjudFayllar = files.map(function(f) { return f.name; });

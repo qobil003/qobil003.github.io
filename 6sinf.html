@@ -36,6 +36,13 @@
         .review-item { text-align: left; padding: 12px; margin-top: 10px; border-radius: 8px; font-size: 14px; }
         .correct-ans { background: #dcfce7; border-left: 5px solid #22c55e; }
         .wrong-ans { background: #fee2e2; border-left: 5px solid #ef4444; }
+    
+        #rating-box{margin:18px 0;padding:16px;border:2px solid #f5b50a;border-radius:12px;background:#fffbea;text-align:center}
+        #rating-box h3{color:#92400e;margin-bottom:8px}
+        #rating-box .me{font-size:20px;font-weight:bold;color:#b45309;margin:6px 0}
+        #rating-box ol{list-style:none;padding:0;margin:10px auto 0;max-width:380px;text-align:left}
+        #rating-box li{padding:6px 10px;border-radius:8px;margin:4px 0;background:#fff;border:1px solid #fde68a;display:flex;justify-content:space-between;gap:10px}
+        #rating-box li.you{background:#fef3c7;font-weight:bold}
     </style>
 </head>
 <body>
@@ -67,6 +74,7 @@
     <div id="result-box">
         <h2>Test yakunlandi!</h2>
         <p id="tg-status" style="color: #15803d; font-weight: bold;"></p>
+        <div id="rating-box"></div>
         <p id="res-name" style="font-size: 18px; font-weight: bold;"></p>
         <div class="score-text" id="res-score"></div>
         <p id="res-percent" style="font-size: 18px;"></p>
@@ -75,9 +83,8 @@
     </div>
 </div>
 
+<script src="config.js"></script>
 <script>
-    var BOT_TOKEN = "9229028168:AAFzhYxqYIofqNizAy0_uv-hr6KTfw1Bj8E";
-    var CHAT_ID = "873496314";
 
     var topicsData = [
         { title: "1-dars. Matn qo‘shish, o‘zgartirish va ko‘chirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
@@ -116,8 +123,20 @@
         { title: "34-dars. Takrorlash", desc: "2-yarim yillik", time: 15, status: "yopiq", questions: [] }
     ];
 
-    var currentTest = null;
+        var currentTest = null;
+    var activeQuestions = [];
     var countdown = null;
+
+    function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+        }
+        return copy;
+    }
 
     function renderTopics() {
         var list = document.getElementById('topics-list');
@@ -152,24 +171,44 @@
         document.getElementById('quiz-subtitle').textContent = currentTest.desc;
         document.getElementById('q-count').textContent = "Savollar: " + currentTest.questions.length + " ta";
 
+        var shuffledQ = shuffleArray(currentTest.questions);
+        activeQuestions = [];
+
         var container = document.getElementById('questions-container');
         container.innerHTML = '';
-        for (var i = 0; i < currentTest.questions.length; i++) {
-            var item = currentTest.questions[i];
-            var opts = '';
+
+        for (var i = 0; i < shuffledQ.length; i++) {
+            var item = shuffledQ[i];
+            var cleanText = item.q.replace(/^\d+\.\s*/, '');
+            var optionObjs = [];
             for (var j = 0; j < item.o.length; j++) {
-                opts += '<label><input type="radio" name="q' + i + '" value="' + j + '"> ' + item.o[j] + '</label>';
+                optionObjs.push({ text: item.o[j], isCorrect: (j === item.a) });
             }
-            container.innerHTML += '<div class="question-card"><div class="question-title">' + item.q + '</div><div class="options">' + opts + '</div></div>';
+            var shuffledOpts = shuffleArray(optionObjs);
+            var newCorrectIndex = 0;
+            var newOptsArray = [];
+
+            for (var k = 0; k < shuffledOpts.length; k++) {
+                newOptsArray.push(shuffledOpts[k].text);
+                if (shuffledOpts[k].isCorrect) newCorrectIndex = k;
+            }
+
+            activeQuestions.push({ q: (i + 1) + ". " + cleanText, o: newOptsArray, a: newCorrectIndex });
+
+            var optsHtml = '';
+            for (var m = 0; m < newOptsArray.length; m++) {
+                optsHtml += '<label><input type="radio" name="q' + i + '" value="' + m + '"> ' + newOptsArray[m] + '</label>';
+            }
+            container.innerHTML += '<div class="question-card"><div class="question-title">' + (i + 1) + '. ' + cleanText + '</div><div class="options">' + optsHtml + '</div></div>';
         }
 
         var timeLeft = currentTest.time * 60;
         var timerDisplay = document.getElementById('timer');
         clearInterval(countdown);
         countdown = setInterval(function() {
-            var m = Math.floor(timeLeft / 60);
-            var s = timeLeft % 60;
-            timerDisplay.textContent = 'Vaqt: ' + m + ':' + (s < 10 ? '0' + s : s);
+            var min = Math.floor(timeLeft / 60);
+            var sec = timeLeft % 60;
+            timerDisplay.textContent = 'Vaqt: ' + min + ':' + (sec < 10 ? '0' + sec : sec);
             if (timeLeft <= 0) {
                 clearInterval(countdown);
                 submitQuiz(true);
@@ -189,44 +228,79 @@
         clearInterval(countdown);
         var score = 0;
         var reviewHtml = '';
-        var total = currentTest.questions.length;
+        var total = activeQuestions.length;
 
         for (var i = 0; i < total; i++) {
-            var item = currentTest.questions[i];
+            var item = activeQuestions[i];
             var selected = document.querySelector('input[name="q' + i + '"]:checked');
             var userAns = selected ? parseInt(selected.value) : -1;
             var isCorrect = (userAns === item.a);
-            if (isCorrect) score++;
 
-            var ansText = userAns !== -1 ? item.o[userAns] : 'Belgilanmagan';
-            var statusText = !isCorrect ? 'To‘g‘ri javob: <strong>' + item.o[item.a] + '</strong>' : '✅ To‘g‘ri';
-            reviewHtml += '<div class="review-item ' + (isCorrect ? 'correct-ans' : 'wrong-ans') + '"><strong>' + item.q + '</strong><br>Sizning javobingiz: ' + ansText + '<br>' + statusText + '</div>';
+            if (isCorrect) {
+                score++;
+            } else {
+                var ansText = userAns !== -1 ? item.o[userAns] : 'Belgilanmagan';
+                reviewHtml += '<div class="review-item wrong-ans">' +
+                              '<strong>' + item.q + '</strong><br>' +
+                              'Sizning javobingiz: ' + ansText + '<br>' +
+                              '❌ <strong>Noto‘g‘ri</strong> — darslikdan ushbu savolni qayta ko‘rib chiqing!' +
+                              '</div>';
+            }
+        }
+
+        if (score === total) {
+            reviewHtml = '<div class="review-item correct-ans" style="text-align:center; font-weight:bold;">🎉 Barakalla! Barcha savollarga to‘g‘ri javob berdingiz!</div>';
+        } else {
+            reviewHtml = '<h3 style="text-align:left; color:#b91c1c; margin-top:20px;">Xato qilingan savollar (' + (total - score) + ' ta):</h3>' + reviewHtml;
         }
 
         var percent = Math.round((score / total) * 100);
+        var grade = "2 (Qoniqarsiz)";
+        if (percent >= 86) { grade = "5 (A’lo)"; }
+        else if (percent >= 71) { grade = "4 (Yaxshi)"; }
+        else if (percent >= 56) { grade = "3 (Qoniqarli)"; }
+
         var studentFinal = name || "Noma'lum o'quvchi";
 
         document.getElementById('quiz-screen').style.display = 'none';
         document.getElementById('result-box').style.display = 'block';
         document.getElementById('res-name').textContent = 'O‘quvchi: ' + studentFinal;
-        document.getElementById('res-score').textContent = score + ' / ' + total + ' ball';
+        document.getElementById('res-score').textContent = score + ' / ' + total + ' ball — Baho: ' + grade;
         document.getElementById('res-percent').textContent = 'Natija: ' + percent + '%';
         document.getElementById('review-container').innerHTML = reviewHtml;
         window.scrollTo(0, 0);
 
-        var msg = "📝 YANGI TEST NATIJASI! (52-maktab)\n\n" +
-                  "👤 O‘quvchi: " + studentFinal + "\n" +
-                  "🏫 Sinf: 6-sinf\n" +
-                  "📚 Mavzu: " + currentTest.title + "\n" +
-                  "📊 Natija: " + score + " / " + total + " ball (" + percent + "%)\n" +
-                  "🕒 Vaqt: " + new Date().toLocaleString('uz-UZ');
+        var tg = document.getElementById('tg-status');
+        var rb = document.getElementById('rating-box');
+        sendResult({ sinf: 6, ism: studentFinal, mavzu: currentTest.title, ball: score, jami: total, foiz: percent, baho: grade }, tg, rb);
+    }
 
-        var url = "https://telegram.org" + BOT_TOKEN + "/sendMessage?chat_id=" + CHAT_ID + "&text=" + encodeURIComponent(msg);
-        fetch(url).then(function(res) {
-            document.getElementById('tg-status').textContent = "✅ Natija ustozning Telegramiga yuborildi!";
-        }).catch(function(err) {
-            document.getElementById('tg-status').textContent = "⚠️ Natija hisoblandi (Telegramga ulanishda xatolik).";
-        });
+    function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+    function sendResult(p, tg, rb) {
+        rb.innerHTML = '';
+        if (!window.RATING_URL) { tg.textContent = "⚠️ Natija hisoblandi (reyting serveri ulanmagan)."; return; }
+        tg.textContent = "⏳ Natija yuborilmoqda...";
+        fetch(window.RATING_URL, { method: "POST", body: JSON.stringify(p) })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d.ok) { throw new Error(d.error); }
+                tg.textContent = "✅ Natijangiz saqlandi!";
+                var medals = ["🥇", "🥈", "🥉"];
+                var h = '<h3>🏆 ' + p.sinf + '-sinf reytingi</h3>';
+                if (d.rank) {
+                    h += '<div class="me">Siz ' + d.rank + '-o‘rindasiz (' + d.count + ' ta o‘quvchi ichida)</div>' +
+                         '<div>Jami to‘plagan balingiz: <b>' + d.total + '</b></div>';
+                }
+                h += '<ol>';
+                for (var i = 0; i < d.top.length; i++) {
+                    var t = d.top[i];
+                    h += '<li' + (t.rank === d.rank ? ' class="you"' : '') + '><span>' + (medals[t.rank - 1] || t.rank) + ' ' + esc(t.ism) + '</span><span>' + t.total + ' ball</span></li>';
+                }
+                rb.innerHTML = h + '</ol>';
+            })
+            .catch(function () {
+                tg.textContent = "⚠️ Natija hisoblandi, lekin reytingga saqlashda xatolik bo‘ldi.";
+            });
     }
 
     renderTopics();

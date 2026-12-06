@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9-sinf | 26-dars testi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #1e293b;
+            padding: 25px 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .main-wrapper {
+            max-width: 850px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .back-btn {
+            display: inline-block;
+            background-color: #64748b;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+        .back-btn:hover { background-color: #475569; }
+        .header-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header-section h1 {
+            color: #1e3a8a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .header-section p { color: #64748b; font-size: 15px; }
+        .info-bar {
+            background-color: #eff6ff;
+            border-radius: 10px;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #1d4ed8;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+        .student-input-group { margin-bottom: 25px; }
+        .student-input-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 15px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        .student-input-group input {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+        .student-input-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .question-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 16px;
+            color: #0f172a;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .options-list { display: flex; flex-direction: column; gap: 10px; }
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 13px 16px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #334155;
+        }
+        .option-item:hover { border-color: #93c5fd; background-color: #f8faff; }
+        .option-item input[type="radio"] {
+            margin-right: 12px;
+            width: 17px;
+            height: 17px;
+            accent-color: #1d4ed8;
+        }
+        .option-correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534 !important;
+            font-weight: 600;
+        }
+        .option-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+        .submit-btn {
+            width: 100%;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            background-color: #1d4ed8;
+        }
+        .submit-btn:hover { background-color: #1e40af; }
+        .result-panel {
+            display: none;
+            background-color: #eff6ff;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .result-panel h2 { color: #1e3a8a; font-size: 22px; margin-bottom: 10px; }
+        .result-panel p { font-size: 16px; margin-bottom: 8px; color: #334155; }
+        .score-badge {
+            display: inline-block;
+            background: #1d4ed8;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 10px 0 15px 0;
+        }
+
+        #rating-box{margin:18px 0;padding:16px;border:2px solid #f5b50a;border-radius:12px;background:#fffbea;text-align:center}
+        #rating-box:empty{display:none}
+        #rating-box h3{color:#92400e;margin-bottom:8px}
+        #rating-box .me{font-size:20px;font-weight:bold;color:#b45309;margin:6px 0}
+        #rating-box ol{list-style:none;padding:0;margin:10px auto 0;max-width:380px;text-align:left}
+        #rating-box li{padding:6px 10px;border-radius:8px;margin:4px 0;background:#fff;border:1px solid #fde68a;display:flex;justify-content:space-between;gap:10px}
+        #rating-box li.you{background:#fef3c7;font-weight:bold}
+        .review-item { text-align: left; padding: 12px; margin-top: 10px; border-radius: 8px; font-size: 14px; }
+        .correct-ans { background: #dcfce7; border-left: 5px solid #22c55e; }
+        .wrong-ans { background: #fee2e2; border-left: 5px solid #ef4444; }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <a href="../9sinf.html" class="back-btn">← Mavzular ro‘yxatiga qaytish</a>
+    
+    <div class="header-section">
+        <h1>9-sinf | 26-dars. Xavfsizlik muammolari. Elektron xavfsizlik. Ma’lumotlar xavfsizligi</h1>
+        <p>2-chorak | 20 ta test savoli</p>
+    </div>
+
+    <div class="info-bar">
+        <span>Savollar: 20 ta</span>
+        <span id="timer-display">Vaqt: 20:00</span>
+    </div>
+
+    <div class="student-input-group">
+        <label for="student-name">O‘quvchining ism-familiyasi va sinfi:</label>
+        <input type="text" id="student-name" placeholder="Masalan: Valiyev Ali, 9-A">
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="result-panel" id="result-panel">
+        <h2>Test yakunlandi!</h2>
+        <p id="send-status" style="font-size: 14px; color: #059669; font-weight: 600;"></p>
+        <div id="rating-box"></div>
+        <p id="res-student" style="font-weight: 700;"></p>
+        <div class="score-badge" id="res-score"></div>
+        <p id="res-details"></p>
+        <div id="review-container"></div>
+        <br>
+        <a href="../9sinf.html" class="back-btn" style="margin-bottom: 0;">Mavzular ro‘yxatiga qaytish</a>
+    </div>
+
+    <button type="button" class="submit-btn" id="submit-btn" onclick="finishTest()">Testni yakunlash va natijani yuborish</button>
+</div>
+
+<script src="../config.js"></script>
+<script>
+    const rawQuestions = [
+        {"q": "Elektron xavfsizlik (E-safety) deganda nima tushuniladi?", "options": ["Faqat kompyuterni changdan tozalash", "Internet va raqamli texnologiyalardan foydalanishda shaxsiy ma’lumotlar va qurilmalarni himoya qilish", "Faqat tezkor internet ulash", "Kompyuter o‘yinlarini o‘rnatish"], "answer": 1},
+        {"q": "Shaxsiy ma’lumotlarga (Personal data) quyidagilardan qaysilari kiradi?", "options": ["Ob-havo ma’lumoti", "Ism-familiya, uy manzili, telefon raqami va pasport seriyasi", "Maktab dars jadvali", "Kompyuter monitori o‘lchami"], "answer": 1},
+        {"q": "Eng ishonchli va kuchli parol qanday tuzilishi kerak?", "options": ["12345678 yoki tug‘ilgan yil", "Kamida 8 ta belgidan iborat katta-kichik harflar, raqamlar va maxsus belgilar aralashmasi", "Faqat o‘z ismi", "Barcha saytlar uchun bir xil oddiy so‘z"], "answer": 1},
+        {"q": "'Phishing' (Fishing) hujumining asosiy maqsadi nima?", "options": ["Kompyuter tezligini oshirish", "Soxta veb-sahifalar yoki xabarlar orqali foydalanuvchining login, parol va karta ma’lumotlarini o‘g‘irlash", "Yangi dastur o‘rnatish", "Internet trafikni tejash"], "answer": 1},
+        {"q": "Elektron pochtangizga notanish manzildan kelgan va bank karta ma’lumotlarini so‘ragan xatga qanday munosabat bildirish kerak?", "options": ["Darhol barcha ma’lumotlarni yozib yuborish", "Havolaga kirmaslik, javob bermaslik va xatni darhol o‘chirib (Spamga) tashlash", "Do‘stlarga ham tarqatish", "Parolni o‘zgartirmasdan kutish"], "answer": 1},
+        {"q": "Internet tarmog‘ida firibgarlar tomonidan foydalanuvchi qurilmasini boshqa soxta saytga yashirincha yo‘naltirish usuli nima deb ataladi?", "options": ["Pharming (Farming)", "Formatting", "Streaming", "Archiving"], "answer": 0},
+        {"q": "Veb-sayt manzili boshidagi 'HTTPS' yozuvidagi 'S' harfi nimani anglatadi?", "options": ["Speed (Tezlik)", "Secure (Xavfsiz, shifrlangan ulanish)", "Simple (Oddiy)", "System (Tizim)"], "answer": 1},
+        {"q": "'Smishing' qanday firibgarlik turi hisoblanadi?", "options": ["Telefon qo‘ng‘irog‘i orqali aldash", "SMS-xabarlar orqali soxta havola yuborib, shaxsiy ma’lumotlarni qo‘lga kiritish", "Kompyuterni ta’mirlash", "Ijtimoiy tarmoqda rasm joylash"], "answer": 1},
+        {"q": "Telefon qo‘ng‘iroqlari orqali o‘zini bank xodimi deb tanishtirib, maxfiy kodlarni so‘rash qanday ataladi?", "options": ["Vishing", "Coding", "Browsing", "Hosting"], "answer": 0},
+        {"q": "Ma’lumotlarni begona shaxslar o‘qiy olmasligi uchun maxsus algoritm yordamida o‘zgartirish jarayoni nima deyiladi?", "options": ["Nusxalash", "Shifrlash (Encryption)", "Chop etish", "Saralash"], "answer": 1},
+        {"q": "Ijtimoiy tarmoqlarda kiberbulling (onlayn tazyiq va haqorat) ga duch kelganda nima qilish lozim?", "options": ["Haqoratga haqorat bilan javob qaytarish", "Dalillarni (skrinshot) saqlab, foydalanuvchini bloklash va ota-ona yoki ustozga xabar berish", "Kompyuterni sindirish", "Barcha parollarni hammaga tarqatish"], "answer": 1},
+        {"q": "Zararli dasturlar (Malware) qaysi maqsadda yaratiladi?", "options": ["Kompyuter ishini tezlashtirish uchun", "Tizimga ruxsatsiz kirish, ma’lumotlarni o‘g‘irlash yoki fayllarga zarar yetkazish uchun", "Matn terishni osonlashtirish uchun", "Grafik chizish uchun"], "answer": 1},
+        {"q": "Biometrik autentifikatsiyaga quyidagilardan qaysi biri misol bo‘ladi?", "options": ["PIN-kod terish", "Barmoq izi yoki yuzni tanish (Face ID) orqali tizimga kirish", "Qog‘ozga imzo qo‘yish", "Parolni eslab qolish"], "answer": 1},
+        {"q": "Xakerlik deganda nima tushuniladi?", "options": ["Klaviaturada tez yozish usuli", "Ma’lumotlardan foydalanish huquqiga ega bo‘lmagan shaxsning g‘arazli maqsadda kompyuter tizimiga buzib kirishi", "Yangi dastur yaratish jarayoni", "Ma’lumotlarning zaxira nusxasini olish"], "answer": 1},
+        {"q": "Axborot resurslari deb nimaga aytiladi?", "options": ["Internet tezligini o‘lchaydigan dasturlarga", "O‘g‘irlanishi yoki buzib kirilishini istamaydigan qimmatli ma’lumotlarga", "Faqat bosma kitoblarga", "Kompyuter qurilmalarining narxiga"], "answer": 1},
+        {"q": "Raqamli sertifikat tarkibiga quyidagilardan qaysi biri kiradi?", "options": ["Foydalanuvchining uy manzili va pasport seriyasi", "Shaxsning ismi, elektron pochta manzili, seriya raqami, ommaviy kalit, amal qilish muddati va raqamli imzo", "Faqat foydalanuvchi paroli", "Brauzer tarixi va cookie fayllar"], "answer": 1},
+        {"q": "Brauzer manzil satrida sertifikat holati qizil rangda ko‘rsatilsa, bu nimani anglatadi?", "options": ["Sertifikat kengaytirilgan tekshiruvdan o‘tgan", "Sertifikat eskirgan, haqiqiy emas yoki xato", "Sertifikat odatdagi tekshiruvdan o‘tgan", "Sayt juda tez ishlayapti"], "answer": 1},
+        {"q": "Cookie fayllar nima uchun ishlatilishi mumkin?", "options": ["Kompyuterni tezlashtirish uchun", "Veb sahifa sozlamalarini eslab qolish va foydalanuvchi faoliyatini kuzatish uchun", "Fayllarni arxivlash uchun", "Antivirus dasturini yangilash uchun"], "answer": 1},
+        {"q": "DNS serverning vazifasi nima?", "options": ["Fayllarni shifrlash", "Saytning harflardagi domen nomini raqamlardan iborat IP-manzilga aylantirish", "Elektron xatlarni spamdan tozalash", "Kompyuterni zararli dasturlardan himoya qilish"], "answer": 1},
+        {"q": "SSL (axborotlarni himoyalash protokoli) nima uchun xizmat qiladi?", "options": ["Internetda xabarlarni yuborish xavfsizligini boshqarish va ularni shifrlangan kanal orqali uzatish uchun", "Rasmlarni tahrirlash uchun", "Kompyuter xotirasini tozalash uchun", "Veb sahifalarni chop etish uchun"], "answer": 0}
+    ];
+
+    let shuffledQuestions = [];
+    let timeRemaining = 20 * 60;
+    let timerInterval;
+    let isFinished = false;
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function prepareQuiz() {
+        const shuffledQ = shuffleArray(rawQuestions);
+        shuffledQuestions = shuffledQ.map(item => {
+            const correctText = item.options[item.answer];
+            const shuffledOpts = shuffleArray(item.options);
+            const newAnswerIndex = shuffledOpts.indexOf(correctText);
+            return {
+                q: item.q,
+                options: shuffledOpts,
+                answer: newAnswerIndex
+            };
+        });
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                finishTest(true);
+                return;
+            }
+            timeRemaining--;
+            const m = Math.floor(timeRemaining / 60);
+            const s = timeRemaining % 60;
+            document.getElementById('timer-display').innerText = `Vaqt: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        prepareQuiz();
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        shuffledQuestions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            const title = document.createElement('div');
+            title.className = 'question-text';
+            title.textContent = `${index + 1}. ${item.q}`;
+            card.appendChild(title);
+
+            const optionsList = document.createElement('div');
+            optionsList.className = 'options-list';
+            item.options.forEach((opt, optIdx) => {
+                const label = document.createElement('label');
+                label.className = 'option-item';
+                label.id = `opt-${index}-${optIdx}`;
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${index}`;
+                radio.value = optIdx;
+                const span = document.createElement('span');
+                span.textContent = opt;
+                label.appendChild(radio);
+                label.appendChild(span);
+                optionsList.appendChild(label);
+            });
+            card.appendChild(optionsList);
+            container.appendChild(card);
+        });
+    }
+
+    function finishTest(auto = false) {
+        if (isFinished) return;
+        const studentName = document.getElementById('student-name').value.trim();
+        if (!studentName && !auto) {
+            alert("Iltimos, avval o‘quvchining ism-familiyasi va sinfini kiriting!");
+            document.getElementById('student-name').focus();
+            return;
+        }
+        isFinished = true;
+        clearInterval(timerInterval);
+        let correctCount = 0;
+        const total = shuffledQuestions.length;
+        let reviewHtml = '';
+
+        shuffledQuestions.forEach((item, index) => {
+            const radios = document.querySelectorAll(`input[name="q${index}"]`);
+            let selectedVal = null;
+            radios.forEach(r => { r.disabled = true; if (r.checked) selectedVal = parseInt(r.value); });
+            if (selectedVal === item.answer) {
+                correctCount++;
+            } else {
+                const ansText = selectedVal !== null ? item.options[selectedVal] : 'Belgilanmagan';
+                reviewHtml += '<div class="review-item wrong-ans"><strong>' + (index + 1) + '. ' + esc(item.q) + '</strong><br>' +
+                              'Sizning javobingiz: ' + esc(ansText) + '<br>' +
+                              '❌ <strong>Noto‘g‘ri</strong> — darslikdan ushbu savolni qayta ko‘rib chiqing!</div>';
+            }
+        });
+
+        if (correctCount === total) {
+            reviewHtml = '<div class="review-item correct-ans" style="text-align:center; font-weight:bold;">🎉 Barakalla! Barcha savollarga to‘g‘ri javob berdingiz!</div>';
+        } else {
+            reviewHtml = '<h3 style="text-align:left; color:#b91c1c; margin-top:20px;">Xato qilingan savollar (' + (total - correctCount) + ' ta):</h3>' + reviewHtml;
+        }
+
+        const percent = Math.round((correctCount / total) * 100);
+        const finalName = studentName || "Noma'lum o'quvchi";
+        var baho = "2 (Qoniqarsiz)";
+        if (percent >= 86) { baho = "5 (A’lo)"; }
+        else if (percent >= 71) { baho = "4 (Yaxshi)"; }
+        else if (percent >= 56) { baho = "3 (Qoniqarli)"; }
+
+        document.getElementById('res-student').innerText = `O‘quvchi: ${finalName}`;
+        document.getElementById('res-score').innerText = `${correctCount} / ${total} ball — Baho: ${baho}`;
+        document.getElementById('res-details').innerText = `Natija: ${percent}%`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('result-panel').style.display = 'block';
+        document.getElementById('submit-btn').style.display = 'none';
+
+        var stEl = document.getElementById('send-status'), rbEl = document.getElementById('rating-box');
+        if (!studentName) {
+            stEl.innerText = "Ism kiritilmagani uchun natija reytingga yuborilmadi.";
+        } else {
+            sendResult({ sinf: 9, ism: studentName, mavzu: "26-dars. Xavfsizlik muammolari. Elektron xavfsizlik. Ma’lumotlar xavfsizligi", ball: correctCount, jami: total, foiz: percent, baho: baho }, stEl, rbEl);
+        }
+
+        document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    function sendResult(p, tg, rb) {
+        rb.innerHTML = '';
+        if (!window.RATING_URL) { tg.textContent = "⚠️ Natija hisoblandi (reyting serveri ulanmagan)."; return; }
+        tg.textContent = "⏳ Natija yuborilmoqda...";
+        fetch(window.RATING_URL, { method: "POST", body: JSON.stringify(p) })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (!d.ok) { throw new Error(d.error); }
+                tg.textContent = "✅ Natijangiz saqlandi!";
+                var medals = ["🥇", "🥈", "🥉"];
+                var h = '<h3>🏆 ' + p.sinf + '-sinf reytingi</h3>';
+                if (d.rank) {
+                    h += '<div class="me">Siz ' + d.rank + '-o‘rindasiz (' + d.count + ' ta o‘quvchi ichida)</div>' +
+                         '<div>Jami to‘plagan balingiz: <b>' + d.total + '</b></div>';
+                }
+                h += '<ol>';
+                for (var i = 0; i < d.top.length; i++) {
+                    var t = d.top[i];
+                    h += '<li' + (t.rank === d.rank ? ' class="you"' : '') + '><span>' + (medals[t.rank - 1] || t.rank) + ' ' + esc(t.ism) + '</span><span>' + t.total + ' ball</span></li>';
+                }
+                rb.innerHTML = h + '</ol>';
+            })
+            .catch(function () {
+                tg.textContent = "⚠️ Natija hisoblandi, lekin reytingga saqlashda xatolik bo‘ldi.";
+            });
+    }
+
+    renderQuestions();
+    startTimer();
+</script>
+</body>
+</html>

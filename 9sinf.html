@@ -175,22 +175,35 @@
 
     var lessons = {};
 
-  async function renderTopics() {
+ async function renderTopics() {
     var list = document.getElementById('topics-list');
-    list.innerHTML = '<p style="text-align:center; color:#64748b;">Mavzular tekshirilmoqda...</p>';
-    
-    const checks = topicsData.map(async (t, i) => {
-        const darsUrl = "darslar/9-" + (i + 1) + ".html";
-        let fileExists = false;
-        try {
-            const res = await fetch(darsUrl, { method: 'HEAD' });
-            fileExists = res.ok;
-        } catch (e) {
-            fileExists = false;
-        }
-        return { t, i, darsUrl, fileExists };
-    });
+    list.innerHTML = '<p style="text-align:center; color:#64748b;">Mavzular yuklanmoqda...</p>';
 
+    var mavjudFayllar = [];
+    try {
+        var res = await fetch('https://github.com');
+        if (res.ok) {
+            var files = await res.json();
+            mavjudFayllar = files.map(function(f) { return f.name; });
+        }
+    } catch (e) {}
+
+    list.innerHTML = '';
+    for (var i = 0; i < topicsData.length; i++) {
+        var t = topicsData[i];
+        var faylNomi = "9-" + (i + 1) + ".html";
+        var isOpen = mavjudFayllar.includes(faylNomi) || (t.status === "ochiq");
+        
+        var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
+        var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
+        var badgeText = isOpen ? "📖 Dars →" : "🔒 Tez orada";
+        var clickAttr = isOpen 
+            ? 'onclick="location.href=\'darslar/' + faylNomi + '\'"' 
+            : 'onclick="alert(\'Bu mavzu hali tayyor emas!\')"';
+
+        list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
+    }
+}
     const results = await Promise.all(checks);
     list.innerHTML = '';
 

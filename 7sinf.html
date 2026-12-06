@@ -138,24 +138,38 @@
         return copy;
     }
 
-    var lessons = {};
+    async function renderTopics() {
+    var list = document.getElementById('topics-list');
+    list.innerHTML = '<p style="text-align:center; color:#64748b;">Mavzular yuklanmoqda...</p>';
 
-    function renderTopics() {
-        var list = document.getElementById('topics-list');
-        list.innerHTML = '';
-        for (var i = 0; i < topicsData.length; i++) {
-            var t = topicsData[i];
-            var hasTest = (t.status === "ochiq" && t.questions.length > 0);
-            var hasLesson = !!lessons[i];
-            var isOpen = hasTest || hasLesson;
-            var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
-            var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
-            var badgeText = hasLesson ? (hasTest ? "📖 Dars + test →" : "📖 Dars →") : (hasTest ? "📝 Test (" + t.questions.length + " savol) →" : "🔒 Tez orada");
-            var clickAttr = hasLesson ? 'onclick="location.href=\'' + lessons[i] + '\'"' : (hasTest ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali tayyor emas, tez orada joylanadi!\')"');
-            list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
+    var mavjudFayllar = [];
+    try {
+        var s1 = "https://";
+        var s2 = "api.github";
+        var s3 = ".com/repos/qobil003/qobil003.github.io/contents/darslar";
+        var res = await fetch(s1 + s2 + s3);
+        if (res.ok) {
+            var files = await res.json();
+            mavjudFayllar = files.map(function(f) { return f.name; });
         }
-    }
+    } catch (e) {}
 
+    list.innerHTML = '';
+    for (var i = 0; i < topicsData.length; i++) {
+        var t = topicsData[i];
+        var faylNomi = "7-" + (i + 1) + ".html";
+        var isOpen = mavjudFayllar.includes(faylNomi) || (t.status === "ochiq");
+        
+        var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
+        var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
+        var badgeText = isOpen ? "📖 Dars →" : "🔒 Tez orada";
+        var clickAttr = isOpen 
+            ? 'onclick="location.href=\'darslar/' + faylNomi + '\'"' 
+            : 'onclick="alert(\'Bu mavzu hali tayyor emas!\')"';
+
+        list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
+    }
+}
     function backToTopics() {
         clearInterval(countdown);
         document.getElementById('quiz-screen').style.display = 'none';

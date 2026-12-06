@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>11-sinf Informatika | Testlar bazasi</title>
+    <title>11-sinf Informatika | Elektron darslik</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; color: #1e293b; margin: 0; padding: 20px; }
         .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); }
@@ -51,7 +51,7 @@
     <div id="topics-screen">
         <a href="index.html" class="btn-back">← Bosh menyuga (Sinflar ro‘yxatiga) qaytish</a>
         <h1>11-sinf Informatika — Mavzular ro‘yxati</h1>
-        <div class="subtitle">O‘tilgan mavzuni tanlang (yopiq mavzular dars o‘tilgach ochiladi)</div>
+        <div class="subtitle">Mavzuni tanlang: avval dars matnini o‘qing, oxirida testni ishlang</div>
         <div id="topics-list"></div>
     </div>
 
@@ -112,28 +112,7 @@
         { title: "23-dars. Masofadan ishlash. Sport va tibbiyotda texnologiyalar", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
         { title: "24-dars. Ishlab chiqarish va ta’limda texnologiyalar", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
         { title: "25-dars. Nazorat ishi", desc: "2-chorak", time: 20, status: "yopiq", questions: [] },
-                { title: "26-dars. Kompyuter tarmoqlari komponentlari", desc: "2-chorak | 20 ta test savoli", time: 20, status: "ochiq", questions: [
-            { q: "1. Kompyuter tarmog‘iga ulanish uchun kompyuterning anakartiga o‘rnatiladigan yoki ichki qismida joylashgan asosiy apparat qurilmasi nima?", o: ["Tarmoq interfeys kartasi (NIC)", "Videokarta (GPU)", "Ovoz kartasi", "Qattiq disk (HDD)"], a: 0 },
-            { q: "2. Har bir tarmoq kartasiga ishlab chiqaruvchi tomonidan beriladigan va dunyo bo‘yicha takrorlanmaydigan 48 bitli noyob fizik manzil nima deb ataladi?", o: ["IP-manzil", "MAC-manzil (Media Access Control)", "URL-manzil", "DNS-manzil"], a: 1 },
-            { q: "3. Tarmoqdagi kompyuterlarni o‘zaro bog‘lovchi, ammo kelgan ma’lumot paketini barcha ulangan portlarga (barcha kompyuterlarga) birdek tarqatuvchi qurilma qaysi?", o: ["Marshrutizator (Router)", "Konsentrator (Hub / Xab)", "Kommutator (Switch)", "Fayervol (Firewall)"], a: 1 },
-            { q: "4. Tarmoq qurilmalarini bog‘lovchi va ma’lumot paketini faqat MAC-manzil bo‘yicha aniq belgilangan manzil portiga yo‘naltiruvchi aqlli qurilma nima?", o: ["Kommutator (Switch)", "Konsentrator (Hub)", "Repeater (Takrorlagich)", "Modem"], a: 0 },
-            { q: "5. Turli kompyuter tarmoqlarini (masalan, lokal tarmoq va Internetni) o‘zaro bog‘lovchi hamda IP-manzillar asosida ma’lumotlar uchun eng qisqa yo‘lni tanlovchi qurilma qaysi?", o: ["Marshrutizator (Router)", "Xab (Hub)", "Skaner", "Plotter"], a: 0 },
-            { q: "6. 'Modem' so‘zining asosiy vazifasi nimadan iborat?", o: ["Faqat kompyuter xotirasini kengaytirish", "Raqamli signallarni analog signallarga (modulyatsiya) va aksincha (demodulyatsiya) o‘zgartirish", "Matnlarni chop etish", "Monitor ekranini tozalash"], a: 1 },
-            { q: "7. Uzoq masofaga uzatilayotgan tarmoq signalining kuchsizlanib qolishini oldini olish va uni kuchaytirib keyingi bo‘g‘inga uzatish uchun qaysi qurilma ishlatiladi?", o: ["Repeater (Takrorlagich)", "Fayervol", "Server", "Klaviatura"], a: 0 },
-            { q: "8. Turli protokollardan foydalanadigan ikki xil kompyuter tarmog‘ini o‘zaro bog‘lovchi va ma’lumotlarni bir formatdan ikkinchisiga tarjima qiluvchi qurilma nima?", o: ["Shlyuz (Gateway)", "Hub", "RJ-45 ulagichi", "Sichqoncha"], a: 0 },
-            { q: "9. Lokal tarmoqda (LAN) o‘ralma juftlik (Twisted Pair) kabellarini tarmoq kartasi yoki kommutatorga ulash uchun qaysi turdagi ulagich (konnektor) ishlatiladi?", o: ["USB Type-C", "RJ-45", "HDMI", "VGA"], a: 1 },
-            { q: "10. Ma’lumotlarni yorug‘lik impulslari ko‘rinishida juda katta tezlikda va uzoq masofaga tashqi elektromagnit shovqinlarsiz uzatuvchi kabel turi qaysi?", o: ["Koaksial kabel", "Optik tolali kabel (Fiber Optic)", "O‘ralma juftlik (UTP)", "Telefon simi"], a: 1 },
-            { q: "11. O‘ralma juftlik kabelining tashqi elektromagnit ta’sirlardan himoyalangan (ekranlangan) turi qanday belgilanadi?", o: ["UTP (Unshielded Twisted Pair)", "STP (Shielded Twisted Pair)", "Wi-Fi", "DSL"], a: 1 },
-            { q: "12. Simsiz qurilmalarni (noutbuk, smartfon) simli lokal tarmoqqa ulash imkonini beruvchi qurilma qanday nomlanadi?", o: ["Simsiz ulanish nuqtasi (WAP - Wireless Access Point)", "Tarmoq printeri", "Qattiq disk", "Tizimli blok"], a: 0 },
-            { q: "13. Tarmoqda boshqa kompyuterlarga (mijozlarga) resurslar, fayllar va xizmatlar taqdim etuvchi kuchli asosiy kompyuter nima deyiladi?", o: ["Server", "Kliyent (Mijoz)", "Modem", "Hub"], a: 0 },
-            { q: "14. Lokal tarmoqni ikkita segmentga ajratish va ular orasidagi trafikni MAC-manzillar asosida filtrlash uchun qaysi qurilma qo‘llaniladi?", o: ["Ko‘prik (Bridge)", "Plotter", "Mikrofon", "Skaner"], a: 0 },
-            { q: "15. Tashqi tarmoqdan (Internetdan) kelayotgan ruxsatsiz kirish va kiberhujumlardan ichki tarmoqni himoya qiluvchi apparat yoki dasturiy vosita nima?", o: ["Fayervol (Firewall / Tarmoqlararo ekran)", "Repeater", "Switch", "Router"], a: 0 },
-            { q: "16. Nima sababdan zamonaviy tarmoqlarda Hub (konsentrator) o‘rniga Switch (kommutator) kengroq qo‘llaniladi?", o: ["Hub qimmatroq bo‘lgani uchun", "Switch ma’lumotni faqat kerakli manzilga yuborib, tarmoq tezligi va xavfsizligini oshirgani uchun", "Hub simsiz ishlagani uchun", "Switch faqat 2 ta kompyuterni ulay olgani uchun"], a: 1 },
-            { q: "17. Internet tarmog‘ida har bir qurilmani aniqlash va manzillash uchun ishlatiladigan mantiqiy manzil qanday ataladi?", o: ["MAC-manzil", "IP-manzil (Internet Protocol)", "PIN-kod", "HTML-kod"], a: 1 },
-            { q: "18. IPv4 standarti bo‘yicha IP-manzil necha bitdan iborat bo‘ladi?", o: ["16 bit", "32 bit", "64 bit", "128 bit"], a: 1 },
-            { q: "19. Kompyuter tarmog‘ida barcha tugunlar bitta markaziy qurilmaga (masalan, Switch ga) alohida kabel orqali ulanadigan topologiya turi qaysi?", o: ["Shina (Bus)", "Yulduz (Star)", "Halqa (Ring)", "Daraxt (Tree)"], a: 1 },
-            { q: "20. Tarmoq kabelini sinovdan o‘tkazish va simlarning to‘g‘ri ulanganligini tekshirish uchun qaysi maxsus asbob ishlatiladi?", o: ["Kabel testeri (Cable Tester)", "Termometr", "Barometr", "Lupa"], a: 0 }
-        ] },
+                { title: "26-dars. Kompyuter tarmoqlari komponentlari", desc: "2-chorak", time: 20, status: "yopiq", questions: [] },
 
         { title: "27-dars. Simsiz ulanish nuqtasi", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
         { title: "28-dars. Shlyuz, Bridj va Fayervol. Bit oqimini uzatish", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
@@ -194,17 +173,20 @@
         return copy;
     }
 
+    var lessons = {};
+
     function renderTopics() {
         var list = document.getElementById('topics-list');
         list.innerHTML = '';
         for (var i = 0; i < topicsData.length; i++) {
             var t = topicsData[i];
-            var isOpen = (t.status === "ochiq" && t.questions.length > 0);
+            var hasTest = (t.status === "ochiq" && t.questions.length > 0);
+            var hasLesson = !!lessons[i];
+            var isOpen = hasTest || hasLesson;
             var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
             var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
-            var badgeText = isOpen ? "Ochiq (" + t.questions.length + " savol →)" : "🔒 Yopiq";
-            var clickAttr = isOpen ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali o‘tilmagan yoki test joylanmagan!\')"';
-
+            var badgeText = hasLesson ? (hasTest ? "📖 Dars + test →" : "📖 Dars →") : (hasTest ? "📝 Test (" + t.questions.length + " savol) →" : "🔒 Tez orada");
+            var clickAttr = hasLesson ? 'onclick="location.href=\'' + lessons[i] + '\'"' : (hasTest ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali tayyor emas, tez orada joylanadi!\')"');
             list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
         }
     }

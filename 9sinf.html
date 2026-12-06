@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9-sinf Informatika | Testlar bazasi</title>
+    <title>9-sinf Informatika | Elektron darslik</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; color: #1e293b; margin: 0; padding: 20px; }
         .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); }
@@ -51,7 +51,7 @@
     <div id="topics-screen">
         <a href="index.html" class="btn-back">← Bosh menyuga (Sinflar ro‘yxatiga) qaytish</a>
         <h1>9-sinf Informatika — Mavzular ro‘yxati</h1>
-        <div class="subtitle">O‘tilgan mavzuni tanlang (yopiq mavzular dars o‘tilgach ochiladi)</div>
+        <div class="subtitle">Mavzuni tanlang: avval dars matnini o‘qing, oxirida testni ishlang</div>
         <div id="topics-list"></div>
     </div>
 
@@ -112,28 +112,7 @@
         { title: "23-dars. Ishlab chiqish, sinash va joriy qilish", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
         { title: "24-dars. Hujjatlashtirish, baholash va texnik xizmat ko‘rsatish", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
         { title: "25-dars. Nazorat ishi", desc: "2-chorak", time: 20, status: "yopiq", questions: [] },
-                { title: "26-dars. Xavfsizlik muammolari. Elektron xavfsizlik. Ma’lumotlar xavfsizligi", desc: "2-chorak | 20 ta test savoli", time: 20, status: "ochiq", questions: [
-            { q: "1. Elektron xavfsizlik (E-safety) deganda nima tushuniladi?", o: ["Faqat kompyuterni changdan tozalash", "Internet va raqamli texnologiyalardan foydalanishda shaxsiy ma’lumotlar va qurilmalarni himoya qilish", "Faqat tezkor internet ulash", "Kompyuter o‘yinlarini o‘rnatish"], a: 1 },
-            { q: "2. Shaxsiy ma’lumotlarga (Personal data) quyidagilardan qaysilari kiradi?", o: ["Ob-havo ma’lumoti", "Ism-familiya, uy manzili, telefon raqami va pasport seriyasi", "Maktab dars jadvali", "Kompyuter monitori o‘lchami"], a: 1 },
-            { q: "3. Eng ishonchli va kuchli parol qanday tuzilishi kerak?", o: ["12345678 yoki tug‘ilgan yil", "Kamida 8 ta belgidan iborat katta-kichik harflar, raqamlar va maxsus belgilar aralashmasi", "Faqat o‘z ismi", "Barcha saytlar uchun bir xil oddiy so‘z"], a: 1 },
-            { q: "4. 'Phishing' (Fishing) hujumining asosiy maqsadi nima?", o: ["Kompyuter tezligini oshirish", "Soxta veb-sahifalar yoki xabarlar orqali foydalanuvchining login, parol va karta ma’lumotlarini o‘g‘irlash", "Yangi dastur o‘rnatish", "Internet trafikni tejash"], a: 1 },
-            { q: "5. Elektron pochtangizga notanish manzildan kelgan va bank karta ma’lumotlarini so‘ragan xatga qanday munosabat bildirish kerak?", o: ["Darhol barcha ma’lumotlarni yozib yuborish", "Havolaga kirmaslik, javob bermaslik va xatni darhol o‘chirib (Spamga) tashlash", "Do‘stlarga ham tarqatish", "Parolni o‘zgartirmasdan kutish"], a: 1 },
-            { q: "6. Ikki bosqichli autentifikatsiya (2FA) nima uchun kerak?", o: ["Saytga tezroq kirish uchun", "Paroldan tashqari telefonga keladigan maxsus kod orqali akkaunt himoyasini ikki barobar kuchaytirish uchun", "Parolni esdan chiqarmaslik uchun", "Internet tezligini tekshirish uchun"], a: 1 },
-            { q: "7. Internet tarmog‘ida firibgarlar tomonidan foydalanuvchi qurilmasini boshqa soxta saytga yashirincha yo‘naltirish usuli nima deb ataladi?", o: ["Pharming (Farming)", "Formatting", "Streaming", "Archiving"], a: 0 },
-            { q: "8. Veb-sayt manzili boshidagi 'HTTPS' yozuvidagi 'S' harfi nimani anglatadi?", o: ["Speed (Tezlik)", "Secure (Xavfsiz, shifrlangan ulanish)", "Simple (Oddiy)", "System (Tizim)"], a: 1 },
-            { q: "9. 'Smishing' qanday firibgarlik turi hisoblanadi?", o: ["Telefon qo‘ng‘irog‘i orqali aldash", "SMS-xabarlar orqali soxta havola yuborib, shaxsiy ma’lumotlarni qo‘lga kiritish", "Kompyuterni ta’mirlash", "Ijtimoiy tarmoqda rasm joylash"], a: 1 },
-            { q: "10. Telefon qo‘ng‘iroqlari orqali o‘zini bank xodimi deb tanishtirib, maxfiy kodlarni so‘rash qanday ataladi?", o: ["Vishing", "Coding", "Browsing", "Hosting"], a: 0 },
-            { q: "11. Ommaviy (bepul) Wi-Fi tarmoqlariga ulanganda qaysi amalni bajarish xavfli hisoblanadi?", o: ["Yangiliklar o‘qish", "Onlayn banking ilovalariga kirish va plastik karta ma’lumotlarini kiritish", "Ob-havoni ko‘rish", "Maktab saytini ochish"], a: 1 },
-            { q: "12. Ma’lumotlarni begona shaxslar o‘qiy olmasligi uchun maxsus algoritm yordamida o‘zgartirish jarayoni nima deyiladi?", o: ["Nusxalash", "Shifrlash (Encryption)", "Chop etish", "Saralash"], a: 1 },
-            { q: "13. Kompyuterda ma’lumotlar yo‘qolib ketishining oldini olish uchun eng ishonchli chora qaysi?", o: ["Monitorni o‘chirib qo‘yish", "Muhim fayllarning zaxira nusxasini (Backup) tashqi xotira yoki bulutli saqlagichda saqlash", "Fayl nomini o‘zgartirish", "Sichqonchani uzib qo‘yish"], a: 1 },
-            { q: "14. 'Raqamli iz' (Digital footprint) deganda nima tushuniladi?", o: ["Klaviatura tugmalaridagi barmoq izi", "Foydalanuvchining internetda qoldirgan barcha harakatlari, izohlari, rasmlari va kirgan saytlari tarixi", "Printerdan chiqqan qog‘oz", "Kompyuterning seriya raqami"], a: 1 },
-            { q: "15. Ijtimoiy tarmoqlarda kiberbulling (onlayn tazyiq va haqorat) ga duch kelganda nima qilish lozim?", o: ["Haqoratga haqorat bilan javob qaytarish", "Dalillarni (skrinshot) saqlab, foydalanuvchini bloklash va ota-ona yoki ustozga xabar berish", "Kompyuterni sindirish", "Barcha parollarni hammaga tarqatish"], a: 1 },
-            { q: "16. Zararli dasturlar (Malware) qaysi maqsadda yaratiladi?", o: ["Kompyuter ishini tezlashtirish uchun", "Tizimga ruxsatsiz kirish, ma’lumotlarni o‘g‘irlash yoki fayllarga zarar yetkazish uchun", "Matn terishni osonlashtirish uchun", "Grafik chizish uchun"], a: 1 },
-            { q: "17. O‘zini foydali dastur sifatida ko‘rsatib, aslida yashirincha zarar yetkazuvchi dastur turi nima?", o: ["Troyan oti (Trojan horse)", "Kalkulyator", "Brauzer", "Arxivator"], a: 0 },
-            { q: "18. Kompyuterdagi fayllarni shifrlab qo‘yib, ularni ochish evaziga pul (tovon) talab qiluvchi zararli dastur qanday nomlanadi?", o: ["Adware", "Ransomware (Tovlamachi dastur)", "Freeware", "Shareware"], a: 1 },
-            { q: "19. Ma’lumotlar bazasi va serverlarga ruxsatsiz kirishni cheklovchi tarmoq himoya vositasi nima?", o: ["Printer", "Fayervol (Firewall / Tarmoqlararo ekran)", "Skaner", "Proyektor"], a: 1 },
-            { q: "20. Biometrik autentifikatsiyaga quyidagilardan qaysi biri misol bo‘ladi?", o: ["PIN-kod terish", "Barmoq izi yoki yuzni tanish (Face ID) orqali tizimga kirish", "Qog‘ozga imzo qo‘yish", "Parolni eslab qolish"], a: 1 }
-        ] },
+                { title: "26-dars. Xavfsizlik muammolari. Elektron xavfsizlik. Ma’lumotlar xavfsizligi", desc: "2-chorak", time: 20, status: "yopiq", questions: [] },
 
         { title: "27-dars. Axborot himoyasi protokoli. Antiviruslar va fayervol", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
         { title: "28-dars. Auditoriyani huquqiy, ma’naviy, axloqiy va madaniy jihatdan baho berish", desc: "2-chorak", time: 15, status: "yopiq", questions: [] },
@@ -194,17 +173,20 @@
         return copy;
     }
 
+    var lessons = {};
+
     function renderTopics() {
         var list = document.getElementById('topics-list');
         list.innerHTML = '';
         for (var i = 0; i < topicsData.length; i++) {
             var t = topicsData[i];
-            var isOpen = (t.status === "ochiq" && t.questions.length > 0);
+            var hasTest = (t.status === "ochiq" && t.questions.length > 0);
+            var hasLesson = !!lessons[i];
+            var isOpen = hasTest || hasLesson;
             var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
             var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
-            var badgeText = isOpen ? "Ochiq (" + t.questions.length + " savol →)" : "🔒 Yopiq";
-            var clickAttr = isOpen ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali o‘tilmagan yoki test joylanmagan!\')"';
-
+            var badgeText = hasLesson ? (hasTest ? "📖 Dars + test →" : "📖 Dars →") : (hasTest ? "📝 Test (" + t.questions.length + " savol) →" : "🔒 Tez orada");
+            var clickAttr = hasLesson ? 'onclick="location.href=\'' + lessons[i] + '\'"' : (hasTest ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali tayyor emas, tez orada joylanadi!\')"');
             list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
         }
     }

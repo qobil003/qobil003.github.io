@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5-sinf Informatika | Testlar bazasi</title>
+    <title>5-sinf Informatika | Elektron darslik</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; color: #1e293b; margin: 0; padding: 20px; }
         .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); }
@@ -43,6 +43,7 @@
         #rating-box ol{list-style:none;padding:0;margin:10px auto 0;max-width:380px;text-align:left}
         #rating-box li{padding:6px 10px;border-radius:8px;margin:4px 0;background:#fff;border:1px solid #fde68a;display:flex;justify-content:space-between;gap:10px}
         #rating-box li.you{background:#fef3c7;font-weight:bold}
+            .lesson-btn{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:#fef3c7;border:1px solid #f5b50a;color:#92400e;font-weight:700;font-size:14px;text-decoration:none}
     </style>
 </head>
 <body>
@@ -51,7 +52,7 @@
     <div id="topics-screen">
         <a href="index.html" class="btn-back">← Bosh menyuga (Sinflar ro‘yxatiga) qaytish</a>
         <h1>5-sinf Informatika — Mavzular ro‘yxati</h1>
-        <div class="subtitle">O‘tilgan mavzuni tanlang (yopiq mavzular dars o‘tilgach ochiladi)</div>
+        <div class="subtitle">Mavzuni tanlang: avval dars matnini o‘qing, oxirida testni ishlang</div>
         <div id="topics-list"></div>
     </div>
 
@@ -99,23 +100,7 @@
         { title: "10-dars. Tasvirlar bilan ishlashni boshlash. Line uskunasidan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
         { title: "11-dars. Pencil va Brush uskunalaridan foydalanish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
         { title: "12-dars. Chiziqning qalinligi va rangini o‘zgartirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
-               { title: "13-dars. Shakllar chizish", desc: "1-yarim yillik | 15 ta test savoli", time: 15, status: "ochiq", questions: [
-            { q: "1. Grafik muharrirda (masalan, Paint dasturida) tayyor geometrik shakllar qaysi bo‘limda joylashgan?", o: ["Brushes (Mo‘yqalamlar)", "Shapes (Shakllar)", "Colors (Ranglar)", "Clipboard (Almashuv buferi)"], a: 1 },
-            { q: "2. Doira yoki kvadrat kabi tekis va to‘g‘ri shakllarni chizish uchun sichqoncha bilan birga klaviaturadagi qaysi tugmani bosib turish kerak?", o: ["Enter", "Shift", "Alt", "Tab"], a: 1 },
-            { q: "3. Chizilayotgan shaklning tashqi chegara (kontur) rangini o‘zgartirish uchun qaysi rang katagi tanlanadi?", o: ["Color 2 (2-rang)", "Color 1 (1-rang)", "Edit colors", "Eraser"], a: 1 },
-            { q: "4. Shaklning ichki qismini bo‘yash (to‘ldirish) rangini belgilash uchun qaysi katak tanlanadi?", o: ["Color 1 (1-rang)", "Color 2 (2-rang)", "Size (O‘lcham)", "Select (Belgilash)"], a: 1 },
-            { q: "5. Ko‘pburchak shaklini chizish uchun 'Shapes' panelidan qaysi uskuna tanlanadi?", o: ["Oval (Ellips)", "Polygon (Ko‘pburchak)", "Triangle (Uchburchak)", "Star (Yulduzcha)"], a: 1 },
-            { q: "6. Chizilgan shakl ichini bir xil rang bilan bo‘yash uchun qaysi uskunadan foydalaniladi?", o: ["Pencil (Qalam)", "Fill with color (Rang quyish / Chelakcha)", "Magnifier (Lupa)", "Text (Matn)"], a: 1 },
-            { q: "7. Chizilayotgan shaklning chiziq qalinligini qaysi tugma orqali o‘zgartirish mumkin?", o: ["Outline (Kontur)", "Size (O‘lcham / Qalinlik)", "Fill (To‘ldirish)", "Rotate (Aylantirish)"], a: 1 },
-            { q: "8. Shakl ichini rang bilan to‘ldirish usulini (masalan, yaxlit rang yoki akvarel) sozlash uchun qaysi tugma bosiladi?", o: ["Outline (Kontur)", "Fill (To‘ldirish)", "Crop (Qirqish)", "Resize (O‘lchamini o‘zgartirish)"], a: 1 },
-            { q: "9. Chizilgan shaklda xatolik yuz bersa, oxirgi harakatni bekor qilish uchun klaviaturada qaysi tugmalar birikmasi bosiladi?", o: ["Ctrl + S", "Ctrl + Z", "Ctrl + C", "Ctrl + P"], a: 1 },
-            { q: "10. Shakl chizilayotganda uning atrofidagi nuqtali ramka (uzuk-uzuk chiziq) nimani anglatadi?", o: ["Shakl o‘chib ketganini", "Shaklning o‘lchamini va joyini hali o‘zgartirish mumkinligini", "Rasm saqlanganini", "Rang tanlanmaganini"], a: 1 },
-            { q: "11. Uchburchak chizish uchun 'Shapes' panelida nechta turdagi uchburchak uskunasi mavjud?", o: ["1 ta (faqat teng tomonli)", "2 ta (oddiy uchburchak va to‘g‘ri burchakli uchburchak)", "4 ta", "Umuman uchburchak yo‘q"], a: 1 },
-            { q: "12. Chizilgan shaklni bir joydan ikkinchi joyga ko‘chirish uchun avval qaysi uskuna bilan belgilab olish kerak?", o: ["Pencil (Qalam)", "Select (Belgilash)", "Color picker (Pipetka)", "Brush (Mo‘yqalam)"], a: 1 },
-            { q: "13. Shakllar yordamida uy chizishda tom qismi uchun qaysi shakl eng mos keladi?", o: ["Oval (Ellips)", "Triangle (Uchburchak)", "Cloud callout (Bulutcha)", "Heart (Yurakcha)"], a: 1 },
-            { q: "14. Tayyor chizilgan shakllar kompozitsiyasini kompyuter xotirasiga saqlash uchun qaysi menyuga kiriladi?", o: ["View -> Zoom", "File -> Save (yoki Ctrl + S)", "Home -> Paste", "Home -> Rotate"], a: 1 },
-            { q: "15. Shaklning chegara chizig‘i umuman ko‘rinmasligi uchun 'Outline' menyusidan qaysi band tanlanadi?", o: ["Solid color", "No outline (Kontursiz)", "Crayon", "Marker"], a: 1 }
-        ] },
+               { title: "13-dars. Shakllar chizish", desc: "1-yarim yillik | 15 ta test savoli", time: 15, status: "ochiq", questions: [] },
 
         { title: "14-dars. Tasvir qismlaridan nusxa olish, kesib tashlash yoki joylashtirish", desc: "1-yarim yillik", time: 15, status: "yopiq", questions: [] },
         { title: "15-dars. Nazorat ishi", desc: "1-yarim yillik", time: 20, status: "yopiq", questions: [] },
@@ -155,17 +140,20 @@
         return copy;
     }
 
+    var lessons = { 12: "darslar/5-13.html" };
+
     function renderTopics() {
         var list = document.getElementById('topics-list');
         list.innerHTML = '';
         for (var i = 0; i < topicsData.length; i++) {
             var t = topicsData[i];
-            var isOpen = (t.status === "ochiq" && t.questions.length > 0);
+            var hasTest = (t.status === "ochiq" && t.questions.length > 0);
+            var hasLesson = !!lessons[i];
+            var isOpen = hasTest || hasLesson;
             var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
             var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
-            var badgeText = isOpen ? "Ochiq (" + t.questions.length + " savol →)" : "🔒 Yopiq";
-            var clickAttr = isOpen ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali o‘tilmagan yoki test joylanmagan!\')"';
-
+            var badgeText = hasLesson ? (hasTest ? "📖 Dars + test →" : "📖 Dars →") : (hasTest ? "📝 Test (" + t.questions.length + " savol) →" : "🔒 Tez orada");
+            var clickAttr = hasLesson ? 'onclick="location.href=\'' + lessons[i] + '\'"' : (hasTest ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali tayyor emas, tez orada joylanadi!\')"');
             list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
         }
     }
@@ -321,6 +309,7 @@
     }
 
     renderTopics();
+    if (/^#test\d+$/.test(location.hash)) { var ti = parseInt(location.hash.slice(5), 10); if (topicsData[ti] && topicsData[ti].questions.length) { startTest(ti); } }
 </script>
 </body>
 </html>

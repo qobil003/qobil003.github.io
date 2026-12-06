@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6-sinf Informatika | Testlar bazasi</title>
+    <title>6-sinf Informatika | Elektron darslik</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #eef2f6; color: #1e293b; margin: 0; padding: 20px; }
         .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 25px rgba(0,0,0,0.08); }
@@ -51,7 +51,7 @@
     <div id="topics-screen">
         <a href="index.html" class="btn-back">← Bosh menyuga (Sinflar ro‘yxatiga) qaytish</a>
         <h1>6-sinf Informatika — Mavzular ro‘yxati</h1>
-        <div class="subtitle">O‘tilgan mavzuni tanlang (yopiq mavzular dars o‘tilgach ochiladi)</div>
+        <div class="subtitle">Mavzuni tanlang: avval dars matnini o‘qing, oxirida testni ishlang</div>
         <div id="topics-list"></div>
     </div>
 
@@ -138,17 +138,20 @@
         return copy;
     }
 
+    var lessons = {};
+
     function renderTopics() {
         var list = document.getElementById('topics-list');
         list.innerHTML = '';
         for (var i = 0; i < topicsData.length; i++) {
             var t = topicsData[i];
-            var isOpen = (t.status === "ochiq" && t.questions.length > 0);
+            var hasTest = (t.status === "ochiq" && t.questions.length > 0);
+            var hasLesson = !!lessons[i];
+            var isOpen = hasTest || hasLesson;
             var cardClass = isOpen ? "topic-card topic-open" : "topic-card topic-locked";
             var badgeClass = isOpen ? "badge badge-open" : "badge badge-locked";
-            var badgeText = isOpen ? "Ochiq (" + t.questions.length + " savol →)" : "🔒 Yopiq";
-            var clickAttr = isOpen ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali o‘tilmagan yoki test joylanmagan!\')"';
-
+            var badgeText = hasLesson ? (hasTest ? "📖 Dars + test →" : "📖 Dars →") : (hasTest ? "📝 Test (" + t.questions.length + " savol) →" : "🔒 Tez orada");
+            var clickAttr = hasLesson ? 'onclick="location.href=\'' + lessons[i] + '\'"' : (hasTest ? 'onclick="startTest(' + i + ')"' : 'onclick="alert(\'Bu mavzu hali tayyor emas, tez orada joylanadi!\')"');
             list.innerHTML += '<div class="' + cardClass + '" ' + clickAttr + '><div class="topic-info"><h3>' + t.title + '</h3><p>' + t.desc + '</p></div><span class="' + badgeClass + '">' + badgeText + '</span></div>';
         }
     }
